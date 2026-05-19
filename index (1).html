@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paths of Awareness — A Sanctuary of Consciousness</title>
+<meta name="description" content="An immersive philosophical sanctuary inspired by Osho. Explore love, aloneness, awareness, meditation, fear, freedom and the inner landscape of consciousness." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PATHS OF AWARENESS
+   A cinematic philosophical sanctuary
+   ============================================================ */
+
+:root{
+  /* Warm sanctuary palette */
+  --ivory: #f5ede0;
+  --parchment: #efe4d0;
+  --cream: #faf3e4;
+  --sand: #e6d4b3;
+  --aged-paper: #e8dac0;
+  --sunlight: #d9a441;
+  --amber: #c98a2b;
+  --saffron: #b66a1f;
+  --terracotta: #9d4e2b;
+  --sandalwood: #6e4a2a;
+  --warm-brown: #4a311c;
+  --deep-brown: #2c1d11;
+  --ink: #1d130a;
+  --soft-ink: #3a2918;
+  --muted: #8b6f4e;
+  --whisper: #a08868;
+  --glow: rgba(217,164,65,0.18);
+  --glow-strong: rgba(217,164,65,0.42);
+  --paper-shadow: 0 30px 60px -20px rgba(74,49,28,0.25), 0 18px 36px -18px rgba(74,49,28,0.15);
+
+  --serif: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --serif-alt: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+html,body{
+  background: var(--ivory);
+  color: var(--soft-ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(217,164,65,0.10), transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(157,78,43,0.07), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(245,237,224,0.6), transparent 70%),
+    linear-gradient(180deg, #f5ede0 0%, #efe4d0 50%, #ebdfca 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+::selection{ background: var(--sunlight); color: var(--deep-brown); }
+
+/* Paper grain */
+.paper-grain{
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(74,49,28,0.18) 1px, transparent 0),
+    radial-gradient(circle at 7px 13px, rgba(74,49,28,0.10) 1px, transparent 0);
+  background-size: 3px 3px, 11px 11px;
+  mix-blend-mode: multiply;
+}
+.vignette{
+  position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(44,29,17,0.18) 100%);
+}
+
+/* Floating dust particles */
+.dust{ position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.dust span{
+  position:absolute; bottom:-10px; display:block;
+  width:3px; height:3px; border-radius:50%;
+  background: rgba(217,164,65,0.55);
+  box-shadow: 0 0 8px rgba(217,164,65,0.65), 0 0 14px rgba(217,164,65,0.35);
+  animation: drift linear infinite;
+  opacity: 0;
+}
+@keyframes drift{
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity:0; }
+  10%  { opacity: .9; }
+  90%  { opacity: .6; }
+  100% { transform: translateY(-110vh) translateX(60px) scale(.6); opacity: 0; }
+}
+
+/* Sunlight rays */
+.sunlight{
+  position: fixed; top: -20%; right: -10%; width: 70vw; height: 100vh;
+  pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at top right, rgba(217,164,65,0.25), transparent 55%);
+  filter: blur(20px);
+}
+.ray{
+  position:fixed; top:-10vh; left:-10vw; width:120vw; height:120vh; pointer-events:none; z-index:0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255,225,160,0.10) 50%, transparent 60%);
+  animation: rayShift 16s ease-in-out infinite alternate;
+  filter: blur(8px);
+}
+@keyframes rayShift{ from{transform:translate(0,0);} to{transform:translate(-30px,20px);} }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 22px 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all .6s ease;
+  pointer-events: none;
+}
+.nav > *{ pointer-events: auto; }
+.nav.scrolled{
+  background: rgba(245,237,224,0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(110,74,42,0.10);
+  padding: 14px 5vw;
+}
+.brand{
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--deep-brown);
+  text-decoration: none;
+  cursor: pointer;
+}
+.brand-mark{
+  width: 32px; height: 32px;
+  border: 1px solid var(--sandalwood);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  position: relative;
+}
+.brand-mark::before{
+  content:''; position:absolute; inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sunlight), transparent 70%);
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100% { transform: scale(1); opacity: .9; }
+  50%     { transform: scale(1.15); opacity: 1; }
+}
+.brand-text{ font-size: 18px; font-style: italic; }
+.brand-text small{
+  display: block; font-style: normal; font-family: var(--sans);
+  font-size: 9.5px; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--muted); margin-top: 2px;
+}
+.nav-links{
+  display: flex; gap: 32px; align-items: center;
+  font-family: var(--sans);
+  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--sandalwood);
+}
+.nav-links a{
+  color: inherit; text-decoration: none; cursor: pointer;
+  position: relative; padding: 4px 0;
+  transition: color .3s ease;
+}
+.nav-links a::after{
+  content:''; position:absolute; bottom:-2px; left:0; height:1px; width:0;
+  background: var(--saffron);
+  transition: width .5s ease;
+}
+.nav-links a:hover{ color: var(--saffron); }
+.nav-links a:hover::after{ width: 100%; }
+
+.nav-search-btn{
+  background: transparent; border: 1px solid var(--sandalwood);
+  border-radius: 999px; padding: 9px 18px;
+  font-family: var(--sans); font-size: 11.5px;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--deep-brown); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all .4s ease;
+}
+.nav-search-btn:hover{
+  background: var(--deep-brown); color: var(--ivory);
+  border-color: var(--deep-brown);
+}
+
+.menu-toggle{
+  display: none;
+  background: transparent; border: none; cursor: pointer;
+  width: 32px; height: 32px;
+  flex-direction: column; justify-content: center; gap: 5px;
+}
+.menu-toggle span{
+  display: block; width: 100%; height: 1px; background: var(--deep-brown);
+  transition: all .4s ease;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  padding: 12vh 5vw 8vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-eyebrow{
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 32px;
+  opacity: 0; animation: rise 1.4s .2s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero-eyebrow .line{ width: 50px; height: 1px; background: var(--saffron); }
+
+.hero-title{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(48px, 8.5vw, 132px);
+  line-height: .92;
+  letter-spacing: -.02em;
+  color: var(--deep-brown);
+  margin-bottom: 36px;
+}
+.hero-title span{ display: block; opacity: 0; transform: translateY(40px); }
+.hero-title .t1{ animation: rise 1.6s .35s cubic-bezier(.2,.8,.2,1) forwards; }
+.hero-title .t2{
+  animation: rise 1.6s .55s cubic-bezier(.2,.8,.2,1) forwards;
+  font-style: italic; font-weight: 300;
+  color: var(--saffron);
+  font-family: var(--serif-alt);
+  padding-left: 1.2em;
+}
+.hero-title .t3{ animation: rise 1.6s .75s cubic-bezier(.2,.8,.2,1) forwards; }
+
+@keyframes rise{
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-poem{
+  max-width: 480px;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--warm-brown);
+  margin-bottom: 44px;
+  opacity: 0; animation: rise 1.6s .95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.hero-search-wrap{
+  position: relative; max-width: 540px;
+  opacity: 0; animation: rise 1.6s 1.15s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero-search{
+  display: flex; align-items: center;
+  background: rgba(250,243,228,0.65);
+  border: 1px solid rgba(110,74,42,0.22);
+  border-radius: 999px;
+  padding: 6px 6px 6px 26px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px -12px rgba(74,49,28,0.18), inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: all .5s ease;
+}
+.hero-search:focus-within{
+  border-color: var(--saffron);
+  box-shadow: 0 14px 50px -10px rgba(157,78,43,0.30), 0 0 0 6px rgba(217,164,65,0.10);
+}
+.hero-search svg{ flex-shrink: 0; color: var(--saffron); }
+.hero-search input{
+  flex: 1;
+  background: transparent; border: none; outline: none;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--deep-brown);
+  padding: 16px 14px;
+}
+.hero-search input::placeholder{ color: var(--whisper); }
+.hero-search button{
+  background: var(--deep-brown);
+  color: var(--ivory);
+  border: none; border-radius: 999px;
+  padding: 12px 22px;
+  font-family: var(--sans);
+  font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all .4s ease;
+}
+.hero-search button:hover{ background: var(--saffron); transform: translateX(2px); }
+
+.hero-rotating{
+  margin-top: 14px;
+  font-size: 12px; color: var(--muted);
+  letter-spacing: .14em;
+  height: 18px;
+  font-style: italic;
+}
+
+/* Search results dropdown */
+.search-results{
+  position: absolute; top: calc(100% + 14px); left: 0; right: 0;
+  background: rgba(250,243,228,0.94);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(110,74,42,0.18);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px -20px rgba(44,29,17,0.30);
+  padding: 18px;
+  max-height: 60vh; overflow-y: auto;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-8px);
+  transition: all .35s cubic-bezier(.2,.8,.2,1);
+  z-index: 50;
+}
+.search-results.open{ opacity:1; pointer-events:auto; transform: translateY(0); }
+.search-results::-webkit-scrollbar{ width: 6px; }
+.search-results::-webkit-scrollbar-thumb{ background: var(--sand); border-radius: 4px; }
+
+.search-result{
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center; gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+.search-result:hover{ background: rgba(217,164,65,0.10); }
+.search-result .ico{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sand), var(--aged-paper));
+  display: grid; place-items: center;
+  font-size: 18px;
+  color: var(--saffron);
+  border: 1px solid rgba(110,74,42,0.15);
+}
+.search-result .meta h4{
+  font-family: var(--serif); font-weight: 500;
+  font-size: 17px; color: var(--deep-brown);
+  margin-bottom: 3px;
+}
+.search-result .meta p{
+  font-size: 12.5px; color: var(--muted);
+  font-style: italic;
+}
+.search-result .arrow{
+  font-size: 18px; color: var(--whisper);
+  transition: all .3s ease;
+}
+.search-result:hover .arrow{ color: var(--saffron); transform: translateX(4px); }
+
+.search-empty{
+  padding: 30px;
+  text-align: center;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  color: var(--muted);
+}
+.search-section-label{
+  font-size: 10px; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 16px 6px;
+}
+
+/* Hero right column - layered visual */
+.hero-visual{
+  position: relative;
+  height: 80vh;
+  min-height: 580px;
+  opacity: 0; animation: rise 2s 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero-visual .frame{
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--paper-shadow);
+}
+.hero-visual .frame::after{
+  content:''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(44,29,17,0.45) 100%);
+}
+.hero-visual .f1{
+  top: 4%; right: 8%; width: 58%; height: 52%;
+  background:
+    linear-gradient(135deg, rgba(217,164,65,0.5), rgba(157,78,43,0.4)),
+    radial-gradient(ellipse at 30% 30%, #f6d896, #b66a1f 70%, #4a311c 100%);
+  animation: floatA 9s ease-in-out infinite;
+}
+.hero-visual .f2{
+  bottom: 6%; left: 0%; width: 50%; height: 44%;
+  background:
+    linear-gradient(160deg, rgba(110,74,42,0.55), rgba(44,29,17,0.6)),
+    radial-gradient(ellipse at 60% 70%, #e6d4b3, #6e4a2a 75%);
+  animation: floatB 11s ease-in-out infinite;
+}
+.hero-visual .f3{
+  top: 30%; left: 28%; width: 42%; height: 32%;
+  background:
+    linear-gradient(135deg, #faf3e4, #d9a441 80%, #9d4e2b);
+  animation: floatC 13s ease-in-out infinite;
+}
+@keyframes floatA{ 0%,100%{transform: translateY(0) rotate(-1deg);} 50%{transform: translateY(-18px) rotate(1deg);} }
+@keyframes floatB{ 0%,100%{transform: translateY(0) rotate(1.5deg);} 50%{transform: translateY(-12px) rotate(-1deg);} }
+@keyframes floatC{ 0%,100%{transform: translateY(0) rotate(-2deg);} 50%{transform: translateY(-22px) rotate(2deg);} }
+
+.frame-caption{
+  position: absolute; bottom: 12px; left: 14px; right: 14px;
+  z-index: 5;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(250,243,228,0.92);
+  letter-spacing: .04em;
+}
+.frame-caption small{
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: rgba(250,243,228,0.65);
+  margin-bottom: 4px;
+}
+
+/* Floating orb in hero visual */
+.orb{
+  position: absolute;
+  top: 14%; left: 6%;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff2cc, #d9a441 60%, transparent 80%);
+  filter: blur(2px);
+  animation: orbFloat 8s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes orbFloat{
+  0%,100% { transform: translate(0,0) scale(1); opacity: .85; }
+  50%     { transform: translate(40px,-30px) scale(1.15); opacity: 1; }
+}
+
+.hero-scroll-hint{
+  position: absolute; bottom: 30px; left: 5vw;
+  display: flex; align-items: center; gap: 14px;
+  font-size: 10px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0; animation: rise 1.6s 1.6s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero-scroll-hint::after{
+  content:''; width: 60px; height: 1px;
+  background: linear-gradient(90deg, var(--muted), transparent);
+  animation: pulse-line 2.4s ease-in-out infinite;
+}
+@keyframes pulse-line{
+  0%,100%{ opacity: .4; transform: scaleX(.7); transform-origin: left; }
+  50%    { opacity: 1; transform: scaleX(1); }
+}
+
+/* ============================================================
+   SECTION GENERICS
+   ============================================================ */
+section{ position: relative; z-index: 4; }
+
+.section-head{
+  padding: 14vh 5vw 6vh;
+  max-width: 1400px; margin: 0 auto;
+}
+.section-eyebrow{
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 28px;
+}
+.section-eyebrow .line{ width: 40px; height: 1px; background: var(--saffron); }
+
+.section-title{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px, 5.5vw, 84px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--deep-brown);
+  max-width: 900px;
+  margin-bottom: 28px;
+}
+.section-title em{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  color: var(--saffron);
+  font-weight: 300;
+}
+.section-lede{
+  max-width: 620px;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--warm-brown);
+}
+
+/* ============================================================
+   INVITATION (between hero & paths)
+   ============================================================ */
+.invitation{
+  padding: 14vh 5vw;
+  text-align: center;
+  position: relative;
+}
+.invitation-quote{
+  max-width: 1000px; margin: 0 auto;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(28px, 4vw, 56px);
+  line-height: 1.25;
+  color: var(--deep-brown);
+  letter-spacing: -.01em;
+}
+.invitation-quote::before{
+  content:'"'; display: block;
+  font-size: 120px; line-height: .4;
+  color: var(--sunlight);
+  margin-bottom: 20px;
+  font-family: var(--serif);
+}
+.invitation-attr{
+  margin-top: 32px;
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ============================================================
+   PATHS GRID
+   ============================================================ */
+.paths{
+  padding: 4vh 5vw 14vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.paths-grid{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.path-card{
+  position: relative;
+  background: linear-gradient(170deg, rgba(250,243,228,0.85), rgba(232,218,192,0.55));
+  border: 1px solid rgba(110,74,42,0.12);
+  border-radius: 4px;
+  padding: 36px 30px;
+  min-height: 320px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all .7s cubic-bezier(.2,.8,.2,1);
+  display: flex; flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 30px -10px rgba(74,49,28,0.15);
+}
+
+.path-card::before{
+  content:''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 100%, var(--glow), transparent 60%);
+  opacity: 0; transition: opacity .7s ease;
+}
+.path-card::after{
+  content:''; position: absolute; top: 0; left: 0; height: 1px; width: 0;
+  background: var(--saffron);
+  transition: width .7s ease;
+}
+.path-card:hover{
+  transform: translateY(-6px);
+  border-color: rgba(157,78,43,0.30);
+  box-shadow: 0 30px 60px -20px rgba(74,49,28,0.30);
+}
+.path-card:hover::before{ opacity: 1; }
+.path-card:hover::after{ width: 100%; }
+
+.path-num{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .15em;
+}
+.path-glyph{
+  margin-top: 18px;
+  font-size: 30px;
+  color: var(--saffron);
+  font-family: var(--serif);
+  width: 56px; height: 56px;
+  border: 1px solid rgba(157,78,43,0.30);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  transition: all .6s ease;
+}
+.path-card:hover .path-glyph{
+  background: var(--saffron); color: var(--ivory);
+  transform: rotate(15deg);
+}
+.path-title{
+  margin-top: auto;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--deep-brown);
+  margin-bottom: 10px;
+}
+.path-sub{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--warm-brown);
+  margin-bottom: 20px;
+}
+.path-tags{
+  display: flex; flex-wrap: wrap; gap: 6px;
+  font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted);
+}
+.path-tags span{ padding: 4px 0; }
+.path-tags span:not(:last-child)::after{ content:'·'; padding-left: 6px; color: var(--saffron); }
+
+/* Editorial irregular grid */
+.path-card.size-lg{ grid-column: span 6; min-height: 420px; }
+.path-card.size-md{ grid-column: span 4; }
+.path-card.size-sm{ grid-column: span 4; }
+.path-card.size-wide{ grid-column: span 6; }
+.path-card.size-tall{ grid-column: span 4; min-height: 460px; }
+
+.path-card.size-lg .path-title{ font-size: 56px; }
+.path-card.size-tall .path-title{ font-size: 48px; }
+
+/* Showcase image for big cards */
+.path-card .showcase{
+  position: absolute; top: 30px; right: 30px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--sunlight), var(--saffron) 60%, var(--terracotta));
+  opacity: .55;
+  filter: blur(2px);
+  transition: all .8s ease;
+}
+.path-card:hover .showcase{
+  transform: scale(1.15) rotate(15deg);
+  opacity: .8;
+  filter: blur(0);
+}
+
+/* ============================================================
+   CATEGORY EXPERIENCE MODAL
+   ============================================================ */
+.experience{
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--ivory);
+  overflow-y: auto;
+  opacity: 0; pointer-events: none;
+  transition: opacity .8s cubic-bezier(.2,.8,.2,1);
+}
+.experience.open{ opacity: 1; pointer-events: auto; }
+.experience-content{
+  transform: translateY(40px);
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+.experience.open .experience-content{ transform: translateY(0); }
+
+.experience-close{
+  position: fixed; top: 24px; right: 5vw; z-index: 210;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: rgba(250,243,228,0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(110,74,42,0.18);
+  cursor: pointer;
+  display: grid; place-items: center;
+  color: var(--deep-brown);
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: .25em;
+  transition: all .4s ease;
+}
+.experience-close:hover{
+  background: var(--deep-brown); color: var(--ivory);
+  transform: rotate(90deg);
+}
+
+.exp-hero{
+  position: relative;
+  min-height: 90vh;
+  padding: 18vh 5vw 8vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  overflow: hidden;
+}
+.exp-hero-bg{
+  position: absolute; inset: 0; z-index: 0;
+  opacity: .5;
+}
+.exp-hero-bg::before, .exp-hero-bg::after{
+  content:''; position: absolute;
+}
+.exp-hero-bg::before{
+  top: -10%; right: -10%;
+  width: 60vw; height: 60vh;
+  background: radial-gradient(ellipse, var(--glow-strong), transparent 60%);
+  filter: blur(40px);
+}
+.exp-hero-bg::after{
+  bottom: -10%; left: -10%;
+  width: 50vw; height: 50vh;
+  background: radial-gradient(ellipse, rgba(157,78,43,0.20), transparent 60%);
+  filter: blur(60px);
+}
+.exp-hero-content{ position: relative; z-index: 2; }
+.exp-breadcrumb{
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 30px;
+}
+.exp-breadcrumb .line{ width: 40px; height: 1px; background: var(--saffron); }
+.exp-title{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(56px, 11vw, 180px);
+  line-height: .9;
+  letter-spacing: -.03em;
+  color: var(--deep-brown);
+  margin-bottom: 32px;
+}
+.exp-title em{
+  display: block;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  color: var(--saffron);
+  font-size: .55em;
+  letter-spacing: 0;
+  margin-top: 8px;
+  font-weight: 300;
+  padding-left: .3em;
+}
+.exp-hero-quote{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.45;
+  color: var(--warm-brown);
+  max-width: 560px;
+  border-left: 2px solid var(--saffron);
+  padding-left: 24px;
+  margin-bottom: 30px;
+}
+.exp-meta{
+  display: flex; gap: 30px;
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--muted);
+}
+.exp-meta div span{ display: block; color: var(--saffron); margin-top: 4px; font-size: 14px; letter-spacing: 0; font-style: italic; font-family: var(--serif-alt); text-transform: none; }
+
+.exp-hero-visual{
+  position: relative; z-index: 2;
+  height: 70vh;
+  min-height: 480px;
+}
+.exp-hero-visual .layer{
+  position: absolute;
+  border-radius: 4px;
+  box-shadow: var(--paper-shadow);
+}
+.exp-hero-visual .l1{
+  top: 0; left: 10%; width: 65%; height: 55%;
+  background: linear-gradient(135deg, var(--sunlight), var(--terracotta) 100%);
+  animation: floatA 10s ease-in-out infinite;
+}
+.exp-hero-visual .l2{
+  bottom: 5%; right: 0; width: 60%; height: 50%;
+  background: linear-gradient(135deg, var(--sandalwood), var(--deep-brown));
+  animation: floatB 12s ease-in-out infinite;
+}
+.exp-hero-visual .l3{
+  top: 25%; right: 15%; width: 45%; height: 30%;
+  background: linear-gradient(135deg, var(--cream), var(--sand));
+  animation: floatC 14s ease-in-out infinite;
+}
+.exp-hero-visual .layer::after{
+  content:''; position: absolute; inset: 0;
+  background: linear-gradient(160deg, transparent 40%, rgba(44,29,17,0.4));
+}
+
+/* Essence */
+.exp-essence{
+  padding: 10vh 5vw;
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 80px;
+}
+.essence-label{
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--saffron);
+  border-top: 1px solid var(--saffron);
+  padding-top: 14px;
+}
+.essence-label small{
+  display: block; margin-top: 8px;
+  font-family: var(--serif-alt);
+  font-style: italic; font-size: 15px;
+  letter-spacing: 0; text-transform: none;
+  color: var(--muted);
+}
+.essence-body{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 21px;
+  line-height: 1.65;
+  color: var(--soft-ink);
+}
+.essence-body .drop{
+  float: left;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 84px;
+  line-height: .85;
+  color: var(--saffron);
+  padding: 8px 14px 0 0;
+}
+.essence-body p{ margin-bottom: 20px; }
+.essence-body p:last-child{ margin-bottom: 0; }
+
+/* Modern */
+.exp-modern{
+  padding: 10vh 5vw;
+  background: linear-gradient(180deg, transparent, rgba(232,218,192,0.5) 30%, rgba(232,218,192,0.5) 70%, transparent);
+}
+.modern-inner{ max-width: 1200px; margin: 0 auto; }
+.modern-header{
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 60px;
+}
+.modern-title{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--deep-brown);
+}
+.modern-title em{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  color: var(--saffron);
+}
+.modern-intro{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--warm-brown);
+}
+.modern-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: rgba(110,74,42,0.20);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.modern-cell{
+  background: rgba(250,243,228,0.95);
+  padding: 36px 30px;
+  transition: all .5s ease;
+  cursor: default;
+}
+.modern-cell:hover{ background: rgba(250,243,228,1); transform: scale(1.01); z-index: 2; box-shadow: 0 30px 60px -20px rgba(74,49,28,0.30); }
+.modern-cell .ico{
+  font-size: 24px; color: var(--saffron);
+  margin-bottom: 18px;
+  font-family: var(--serif);
+}
+.modern-cell h4{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--deep-brown);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.modern-cell p{
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--soft-ink);
+}
+
+/* Quotes carousel */
+.exp-quotes{
+  padding: 14vh 5vw;
+  max-width: 1400px; margin: 0 auto;
+}
+.quotes-head{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  margin-bottom: 60px;
+  gap: 40px;
+}
+.quotes-grid{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+.quote-card{
+  background: rgba(250,243,228,0.9);
+  border: 1px solid rgba(110,74,42,0.10);
+  border-radius: 4px;
+  padding: 36px 32px;
+  position: relative;
+  transition: all .6s ease;
+  overflow: hidden;
+}
+.quote-card::before{
+  content:'"';
+  position: absolute;
+  top: -30px; left: 16px;
+  font-family: var(--serif);
+  font-size: 180px;
+  line-height: 1;
+  color: rgba(217,164,65,0.18);
+}
+.quote-card:hover{
+  border-color: rgba(157,78,43,0.25);
+  box-shadow: 0 20px 50px -15px rgba(74,49,28,0.20);
+  transform: translateY(-4px);
+}
+.quote-card .text{
+  position: relative;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--deep-brown);
+  margin-bottom: 24px;
+}
+.quote-card .tag{
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--saffron);
+  padding-top: 16px;
+  border-top: 1px solid rgba(110,74,42,0.15);
+}
+.qc-1{ grid-column: span 6; }
+.qc-2{ grid-column: span 6; }
+.qc-3{ grid-column: span 4; }
+.qc-4{ grid-column: span 5; }
+.qc-5{ grid-column: span 3; }
+.qc-6{ grid-column: span 5; }
+.qc-7{ grid-column: span 7; }
+.qc-8{ grid-column: span 6; }
+.qc-9{ grid-column: span 6; }
+.qc-10{ grid-column: span 4; }
+.qc-11{ grid-column: span 4; }
+.qc-12{ grid-column: span 4; }
+
+.quote-card.featured{
+  background: linear-gradient(135deg, var(--deep-brown), var(--sandalwood));
+  border: none;
+}
+.quote-card.featured .text{ color: var(--cream); font-size: 26px; }
+.quote-card.featured::before{ color: rgba(217,164,65,0.30); }
+.quote-card.featured .tag{ color: var(--sunlight); border-top-color: rgba(217,164,65,0.30); }
+
+/* Books */
+.exp-books{
+  padding: 14vh 5vw;
+  background: linear-gradient(180deg, transparent, rgba(110,74,42,0.06) 50%, transparent);
+}
+.books-inner{ max-width: 1400px; margin: 0 auto; }
+.books-head{ margin-bottom: 60px; }
+.books-shelf{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+.book{
+  position: relative;
+  transition: all .6s cubic-bezier(.2,.8,.2,1);
+  cursor: pointer;
+}
+.book:hover{ transform: translateY(-12px); }
+.book-cover{
+  position: relative;
+  aspect-ratio: 3/4.4;
+  border-radius: 2px;
+  padding: 30px 26px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.20) inset,
+    -3px 0 0 rgba(0,0,0,0.10) inset,
+    0 20px 40px -15px rgba(44,29,17,0.45);
+  transition: all .6s cubic-bezier(.2,.8,.2,1);
+  overflow: hidden;
+}
+.book:hover .book-cover{
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.25) inset,
+    -3px 0 0 rgba(0,0,0,0.10) inset,
+    0 40px 70px -15px rgba(44,29,17,0.55);
+}
+.book-cover::before{
+  content:''; position: absolute; top: 0; bottom: 0; left: 0;
+  width: 12px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.20), transparent);
+}
+.book-cover::after{
+  content:''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.10), transparent 50%),
+    repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px);
+  pointer-events: none;
+}
+.book-decor{
+  width: 50px; height: 50px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--serif);
+  font-size: 22px;
+  opacity: .8;
+}
+.book-title{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.book-author{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 13px;
+  margin-top: 8px;
+  opacity: .85;
+}
+.book-info{
+  padding: 24px 4px 0;
+}
+.book-summary{
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--soft-ink);
+  margin-bottom: 14px;
+}
+.book-relevance{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--saffron);
+}
+
+/* Book cover themes */
+.book.bc-amber .book-cover{ background: linear-gradient(160deg, #d9a441, #b66a1f); color: #fff5d6; }
+.book.bc-deep .book-cover{ background: linear-gradient(160deg, #4a311c, #2c1d11); color: #e6d4b3; }
+.book.bc-sand .book-cover{ background: linear-gradient(160deg, #e8dac0, #c4a878); color: #4a311c; }
+.book.bc-terracotta .book-cover{ background: linear-gradient(160deg, #c66b3d, #8b3e1f); color: #f5ede0; }
+.book.bc-olive .book-cover{ background: linear-gradient(160deg, #7a6a3a, #4f4220); color: #f5ecd0; }
+.book.bc-sage .book-cover{ background: linear-gradient(160deg, #8b7a4f, #5c4a28); color: #f0e0ba; }
+
+/* Videos */
+.exp-videos{
+  padding: 14vh 5vw;
+  max-width: 1400px; margin: 0 auto;
+}
+.videos-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+.video-card{
+  background: rgba(250,243,228,0.9);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(110,74,42,0.10);
+  transition: all .5s ease;
+  box-shadow: 0 10px 30px -10px rgba(74,49,28,0.15);
+}
+.video-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 30px 50px -10px rgba(74,49,28,0.30);
+}
+.video-frame{
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--deep-brown);
+}
+.video-frame iframe{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+.video-info{ padding: 26px 28px; }
+.video-info h4{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  color: var(--deep-brown);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.video-info p{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--warm-brown);
+}
+
+/* Reflection prompts */
+.exp-reflect{
+  padding: 14vh 5vw;
+  background: linear-gradient(180deg, transparent, var(--deep-brown) 30%, var(--deep-brown) 70%, transparent);
+  color: var(--cream);
+  position: relative;
+}
+.exp-reflect::before{
+  content:''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(217,164,65,0.18), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(157,78,43,0.15), transparent 50%);
+  pointer-events: none;
+}
+.reflect-inner{ position: relative; max-width: 1200px; margin: 0 auto; }
+.reflect-head{ text-align: center; margin-bottom: 70px; }
+.reflect-head .section-eyebrow{ color: var(--sunlight); }
+.reflect-head .section-eyebrow .line{ background: var(--sunlight); }
+.reflect-head .section-title{ color: var(--cream); }
+.reflect-head .section-title em{ color: var(--sunlight); }
+.reflect-head .section-lede{ color: rgba(245,237,224,0.7); margin: 0 auto; }
+
+.reflect-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+.reflect-card{
+  padding: 40px;
+  border: 1px solid rgba(217,164,65,0.30);
+  border-radius: 4px;
+  background: rgba(74,49,28,0.40);
+  backdrop-filter: blur(6px);
+  position: relative;
+  transition: all .5s ease;
+}
+.reflect-card:hover{
+  background: rgba(74,49,28,0.55);
+  border-color: rgba(217,164,65,0.55);
+}
+.reflect-num{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--sunlight);
+  letter-spacing: .2em;
+  margin-bottom: 16px;
+}
+.reflect-prompt{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+/* Related paths */
+.exp-related{
+  padding: 14vh 5vw;
+  max-width: 1400px; margin: 0 auto;
+}
+.related-head{ margin-bottom: 50px; }
+.related-flow{
+  display: flex; flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(24px, 3vw, 36px);
+}
+.related-flow .step{
+  padding: 16px 28px;
+  border: 1px solid rgba(110,74,42,0.30);
+  border-radius: 999px;
+  background: rgba(250,243,228,0.7);
+  cursor: pointer;
+  color: var(--deep-brown);
+  transition: all .5s ease;
+  letter-spacing: -.01em;
+}
+.related-flow .step:hover{
+  background: var(--deep-brown);
+  color: var(--cream);
+  border-color: var(--deep-brown);
+  transform: translateY(-2px);
+}
+.related-flow .arrow{
+  color: var(--saffron);
+  font-size: 22px;
+}
+
+/* Contemplation */
+.exp-contemplation{
+  padding: 14vh 5vw;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.contemplation-card{
+  padding: 70px 60px;
+  background: linear-gradient(165deg, var(--cream), var(--aged-paper));
+  border: 1px solid rgba(110,74,42,0.18);
+  border-radius: 6px;
+  box-shadow: var(--paper-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.contemplation-card::before{
+  content:''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, transparent, var(--sunlight), transparent);
+}
+.contemplation-label{
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 22px;
+}
+.contemplation-text{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.4;
+  color: var(--deep-brown);
+  letter-spacing: -.01em;
+  min-height: 80px;
+  margin-bottom: 30px;
+}
+.contemplation-btn{
+  background: transparent;
+  border: 1px solid var(--saffron);
+  color: var(--saffron);
+  padding: 12px 32px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all .4s ease;
+}
+.contemplation-btn:hover{
+  background: var(--saffron); color: var(--cream);
+}
+
+/* ============================================================
+   DAILY WISDOM (homepage)
+   ============================================================ */
+.daily{
+  padding: 14vh 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 70px;
+  align-items: center;
+}
+.daily-visual{
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, var(--sunlight), var(--saffron) 50%, var(--terracotta) 90%);
+  box-shadow: 0 30px 80px -20px rgba(157,78,43,0.45);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.daily-visual::before{
+  content:''; position: absolute; inset: 20px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255,245,214,0.4);
+  animation: spin 60s linear infinite;
+}
+.daily-visual::after{
+  content:''; position: absolute; inset: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,245,214,0.3);
+  animation: spin 90s linear infinite reverse;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+.daily-visual .center{
+  width: 60%; height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,245,214,0.95), rgba(255,245,214,0.30));
+  display: grid; place-items: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--deep-brown);
+  text-align: center;
+  padding: 30px;
+  position: relative;
+  z-index: 2;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  padding: 14vh 5vw 6vh;
+  border-top: 1px solid rgba(110,74,42,0.15);
+  margin-top: 60px;
+}
+.footer-inner{
+  max-width: 1400px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 70px;
+  margin-bottom: 80px;
+}
+.footer-brand h3{
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--deep-brown);
+  margin-bottom: 20px;
+}
+.footer-brand h3 em{ font-family: var(--serif-alt); font-style: italic; color: var(--saffron); }
+.footer-brand p{
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--warm-brown);
+  max-width: 380px;
+}
+.footer-col h5{
+  font-family: var(--sans);
+  font-size: 10px; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 20px;
+}
+.footer-col ul{ list-style: none; }
+.footer-col li{
+  font-family: var(--serif-alt);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.footer-col a{
+  color: var(--soft-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .3s ease;
+}
+.footer-col a:hover{ color: var(--saffron); }
+
+.footer-bottom{
+  max-width: 1400px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(110,74,42,0.10);
+  font-size: 11px; letter-spacing: .15em;
+  color: var(--muted);
+}
+.footer-bottom em{ font-family: var(--serif-alt); font-style: italic; color: var(--saffron); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px){
+  .hero{ grid-template-columns: 1fr; gap: 6vh; padding: 14vh 5vw 6vh; }
+  .hero-visual{ height: 60vh; min-height: 420px; }
+  .exp-hero{ grid-template-columns: 1fr; gap: 6vh; }
+  .exp-hero-visual{ height: 50vh; min-height: 400px; }
+  .exp-essence{ grid-template-columns: 1fr; gap: 40px; }
+  .modern-header{ grid-template-columns: 1fr; gap: 30px; }
+  .modern-grid{ grid-template-columns: repeat(2, 1fr); }
+  .reflect-grid{ grid-template-columns: 1fr; }
+  .daily{ grid-template-columns: 1fr; gap: 50px; text-align: center; }
+  .daily-visual{ max-width: 360px; margin: 0 auto; }
+  .footer-inner{ grid-template-columns: 1fr 1fr; gap: 50px; }
+  .quotes-head{ grid-template-columns: 1fr; }
+  .path-card.size-lg, .path-card.size-md, .path-card.size-sm, .path-card.size-wide, .path-card.size-tall{ grid-column: span 6; }
+  .path-card.size-lg .path-title{ font-size: 44px; }
+  .qc-1, .qc-2, .qc-3, .qc-4, .qc-5, .qc-6, .qc-7, .qc-8, .qc-9, .qc-10, .qc-11, .qc-12{ grid-column: span 6; }
+}
+
+@media (max-width: 720px){
+  .nav-links{ display: none; }
+  .menu-toggle{ display: flex; }
+  .nav.menu-open .menu-toggle span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+  .nav.menu-open .menu-toggle span:nth-child(2){ opacity: 0; }
+  .nav.menu-open .menu-toggle span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+  .nav.menu-open .nav-links{
+    display: flex;
+    position: fixed; top: 70px; left: 0; right: 0;
+    flex-direction: column; gap: 24px;
+    padding: 30px 5vw;
+    background: rgba(245,237,224,0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(110,74,42,0.10);
+  }
+  .nav-search-btn{ display: none; }
+  .hero-title{ font-size: clamp(48px, 14vw, 96px); }
+  .section-head{ padding: 10vh 5vw 4vh; }
+  .paths-grid{ grid-template-columns: 1fr; }
+  .path-card.size-lg, .path-card.size-md, .path-card.size-sm, .path-card.size-wide, .path-card.size-tall{ grid-column: span 1; min-height: 280px; padding: 30px 24px; }
+  .path-card .showcase{ width: 90px; height: 90px; }
+  .path-card.size-lg .path-title, .path-card.size-tall .path-title{ font-size: 38px; }
+  .quotes-grid{ grid-template-columns: 1fr; }
+  .qc-1, .qc-2, .qc-3, .qc-4, .qc-5, .qc-6, .qc-7, .qc-8, .qc-9, .qc-10, .qc-11, .qc-12{ grid-column: span 1; }
+  .quote-card .text{ font-size: 19px; }
+  .modern-grid{ grid-template-columns: 1fr; }
+  .videos-grid{ grid-template-columns: 1fr; }
+  .footer-inner{ grid-template-columns: 1fr; }
+  .footer-bottom{ flex-direction: column; gap: 14px; text-align: center; }
+  .exp-essence{ padding: 6vh 5vw; }
+  .essence-body{ font-size: 18px; }
+  .contemplation-card{ padding: 50px 30px; }
+  .related-flow{ font-size: 18px; gap: 10px; }
+  .related-flow .step{ padding: 10px 20px; }
+  .exp-hero{ padding: 16vh 5vw 6vh; min-height: auto; }
+  .reflect-card{ padding: 30px 24px; }
+  .reflect-prompt{ font-size: 19px; }
+}
+
+/* Reveal on scroll */
+.reveal{ opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(.2,.8,.2,1); }
+.reveal.in{ opacity: 1; transform: translateY(0); }
+
+/* Lock body when modal is open */
+body.locked{ overflow: hidden; }
+
+</style>
+</head>
+<body>
+
+<div class="paper-grain"></div>
+<div class="vignette"></div>
+<div class="sunlight"></div>
+<div class="ray"></div>
+<div class="dust" id="dust"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <a class="brand" onclick="scrollToTop()">
+    <span class="brand-mark"></span>
+    <span class="brand-text">Paths of <em>Awareness</em><small>A sanctuary of consciousness</small></span>
+  </a>
+  <div class="nav-links">
+    <a onclick="scrollToId('paths')">Paths</a>
+    <a onclick="scrollToId('quote-frame')">Wisdom</a>
+    <a onclick="scrollToId('daily')">Today</a>
+    <a onclick="scrollToId('footer')">Sanctuary</a>
+  </div>
+  <button class="nav-search-btn" onclick="focusSearch()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    Search
+  </button>
+  <button class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="line"></span> A Sanctuary of Consciousness</div>
+    <h1 class="hero-title">
+      <span class="t1">Paths of</span>
+      <span class="t2">Awareness</span>
+      <span class="t3">unfold within.</span>
+    </h1>
+    <p class="hero-poem">
+      A reflective journey through love, aloneness, fear, freedom and the silent
+      luminous spaces between thoughts — guided by the poetic insight of Osho.
+      Not a destination. A returning to oneself.
+    </p>
+
+    <div class="hero-search-wrap">
+      <div class="hero-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="What are you feeling today?" autocomplete="off" />
+        <button onclick="commitSearch()">Begin</button>
+      </div>
+      <div class="hero-rotating" id="rotating">Search loneliness, attachment, freedom…</div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orb"></div>
+    <div class="frame f1">
+      <div class="frame-caption"><small>Chapter One</small>The Silence of Aloneness</div>
+    </div>
+    <div class="frame f2">
+      <div class="frame-caption"><small>Chapter Two</small>Love Without Possession</div>
+    </div>
+    <div class="frame f3">
+      <div class="frame-caption"><small>Chapter Three</small>The Witness Within</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">Scroll to enter</div>
+</section>
+
+<!-- ============================================================
+     INVITATION QUOTE
+     ============================================================ -->
+<section class="invitation" id="quote-frame">
+  <div class="invitation-quote reveal">
+    Be — don't try to become. <br>Within this is contained <em>all that is essential.</em>
+  </div>
+  <div class="invitation-attr reveal">— Osho · The Discipline of Transcendence</div>
+</section>
+
+<!-- ============================================================
+     PATHS GRID
+     ============================================================ -->
+<section id="paths">
+  <div class="section-head">
+    <div class="section-eyebrow reveal"><span class="line"></span> Ten Doorways</div>
+    <h2 class="section-title reveal">Choose a path <em>of reflection.</em></h2>
+    <p class="section-lede reveal">
+      Each doorway opens into an immersive philosophical landscape — quotes, essays,
+      books, video discourses, and reflective practices. Begin wherever your heart
+      hesitates the longest.
+    </p>
+  </div>
+
+  <div class="paths">
+    <div class="paths-grid" id="pathsGrid"><!-- populated by JS --></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DAILY CONTEMPLATION
+     ============================================================ -->
+<section class="daily" id="daily">
+  <div class="daily-visual reveal">
+    <div class="center" id="dailyCenter">Today, observe the gap between two thoughts.</div>
+  </div>
+  <div class="daily-text reveal">
+    <div class="section-eyebrow"><span class="line"></span> Today's Contemplation</div>
+    <h2 class="section-title">A single seed <em>for the day.</em></h2>
+    <p class="section-lede" style="margin-bottom:30px;">
+      One reflection. One quiet observation. Carry it through the noise of your
+      day — to the office, to the screen, into the conversation, into the silence
+      before sleep. Notice how it changes the texture of your attention.
+    </p>
+    <button class="contemplation-btn" onclick="newContemplation()">Draw another seed</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     CATEGORY EXPERIENCE (dynamic)
+     ============================================================ -->
+<div class="experience" id="experience">
+  <button class="experience-close" onclick="closeExperience()">CLOSE</button>
+  <div class="experience-content" id="experienceContent"></div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand reveal">
+      <h3>Paths of <em>Awareness</em></h3>
+      <p>
+        A digital sanctuary — slow, warm, and reflective. Built as an offering to
+        anyone returning home to themselves.
+      </p>
+    </div>
+    <div class="footer-col reveal">
+      <h5>Pathways</h5>
+      <ul>
+        <li><a onclick="openExperience('love')">Love</a></li>
+        <li><a onclick="openExperience('aloneness')">Aloneness</a></li>
+        <li><a onclick="openExperience('meditation')">Meditation</a></li>
+        <li><a onclick="openExperience('awareness')">Awareness</a></li>
+        <li><a onclick="openExperience('freedom')">Freedom</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal">
+      <h5>Reflections</h5>
+      <ul>
+        <li><a onclick="scrollToId('daily')">Daily Seed</a></li>
+        <li><a onclick="scrollToId('paths')">All Paths</a></li>
+        <li><a onclick="focusSearch()">Search Feelings</a></li>
+        <li><a onclick="scrollToTop()">Begin Again</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Crafted with <em>silence</em> · A sanctuary for the curious heart</div>
+    <div>© Paths of Awareness</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KNOWLEDGE BASE
+   ============================================================ */
+const KB = {
+  love: {
+    title: "Love",
+    italic: "the art of inner abundance",
+    glyph: "❀",
+    glow: "linear-gradient(135deg, #c66b3d, #8b3e1f)",
+    eyebrow: "Path 01 · The Path of the Open Heart",
+    heroQuote: "Love is not a relationship. Love relates, but it is not a relationship. A relationship is something finished. Love is a state of being.",
+    tags: ["heartbreak","attachment","longing","intimacy","loneliness in love"],
+    essence: [
+      "Osho draws a quiet, devastating line between the love most of us practice and the love we secretly long for. The love we practice is a transaction. It is rooted in fear — of being abandoned, of not being enough, of being alone with ourselves. So we cling. We negotiate. We measure who gave more, who texted first, who is paying attention. We call this love and wonder why it slowly suffocates.",
+      "The love he points toward is something altogether different. It is not a feeling that arrives because someone else has approved of us. It is an inner climate — a steady warmth that comes from being intimate with oneself first. When that inner intimacy is alive, love stops being a hunger reaching outward. It becomes a sharing of what is already full. You no longer love because you need someone. You love because love has become your natural state, and another being is simply close enough to receive it.",
+      "This is why he keeps insisting: become a lover before you find a beloved. Not as a romantic strategy — as a return to your own ground. The other person, then, is not your medicine. They are your companion in wonder."
+    ],
+    modern: [
+      { ico: "❍", h: "The Validation Trap", p: "Modern dating turns affection into a scoreboard. Likes, read receipts, response times. Osho would gently ask: whose silence are you really afraid of — theirs, or your own?" },
+      { ico: "❒", h: "Attachment Disguised as Love", p: "When the thought of losing them feels heavier than the joy of having them, you are not in love. You are in fear wearing love's clothes. Notice the difference. It is the whole game." },
+      { ico: "✺", h: "The Loneliness in Relationships", p: "Two people clinging to escape their aloneness produce a strange isolation in stereo. Real intimacy is two solitudes greeting each other — not consuming each other." },
+      { ico: "✽", h: "Comparison & Performance", p: "Social media sells you couples as content. Osho's response is older than the internet: love is not a performance. The moment it has an audience, it is already theater." },
+      { ico: "◐", h: "Possessiveness in the Age of Choice", p: "We say 'mine' and the love begins to die in the same breath. To love is to give the other the dangerous, beautiful gift of freedom — even the freedom to leave." },
+      { ico: "◈", h: "Healing After Heartbreak", p: "Don't rush to fill the empty space. The wound is a doorway. Sit with the emptiness long enough and you will find — under the grief — your own forgotten company." }
+    ],
+    quotes: [
+      { text: "Love is not a relationship. Love relates, but it is not a relationship. A relationship is something finished. Love is a state of being.", tag: "On the nature of love", featured: true },
+      { text: "If you love a flower, don't pick it up. Because if you pick it up it dies and it ceases to be what you love.", tag: "On possession" },
+      { text: "The moment you start seeing life as non-serious, a playfulness, all the burden on your heart disappears.", tag: "On lightness" },
+      { text: "The first thing to learn: love yourself. The second: share that love. There is nothing else.", tag: "On inner abundance" },
+      { text: "Drop the idea of becoming someone, because you are already a masterpiece. You cannot be improved. You have only to come to it, to know it, to realize it.", tag: "On self-love" },
+      { text: "To be with the one you love is enough. To touch them, to look at them — what more is there?", tag: "On presence" },
+      { text: "Love is the goal, life is the journey.", tag: "On meaning" },
+      { text: "Don't say you love me, just love me — and let me feel it without the noise of words.", tag: "On expression" },
+      { text: "When you love a person, you accept the person as he is, with all the defects, with all the limitations.", tag: "On acceptance" },
+      { text: "Possessiveness is the death of love. Love is freedom — freedom given, freedom received.", tag: "On freedom in love" },
+      { text: "Love is not an emotion. Love is your existence. Love is not towards someone — love is your way of being.", tag: "On being" },
+      { text: "Aloneness is the only soil in which love can grow. Two trees who can stand without leaning — only they can dance in the same wind.", tag: "On aloneness within love" }
+    ],
+    books: [
+      { title: "Love, Freedom, and Aloneness", author: "Osho", summary: "His most direct meditation on the paradox of intimate love. Why two free, complete individuals make a richer union than two needy halves clinging together.", relevance: "Essential if you confuse love with dependence.", theme: "amber" },
+      { title: "The Book of Love", author: "Osho", summary: "A wandering, lyrical exploration — drawing from Sufi, Tantric and Zen traditions — of love as a meditative quality rather than a transaction between two people.", relevance: "For those tired of romantic clichés.", theme: "terracotta" },
+      { title: "Intimacy: Trusting Oneself and the Other", author: "Osho", summary: "Why we run from closeness even as we crave it. A clear-eyed look at the fear underneath modern relationships and the trust that can dissolve it.", relevance: "When connection feels unsafe.", theme: "deep" },
+      { title: "Being in Love", author: "Osho", summary: "Edited from his talks, this book becomes a quiet companion through every season of love — falling, deepening, ending, beginning again.", relevance: "For anyone in any phase of love.", theme: "sand" },
+      { title: "The Path of Love", author: "Osho", summary: "Commentaries on Kabir, the mystic weaver. The book unfolds love as the most direct, most dangerous and most rewarding spiritual practice.", relevance: "For seekers who want a heart-path.", theme: "sage" }
+    ],
+    videos: [
+      { id: "u4ZoJKF_VuA", title: "On Love", note: "A short, luminous talk on what love actually is — and is not. Watch slowly." },
+      { id: "Ji9qSuQapFY", title: "Love is Not a Relationship", note: "The core distinction in Osho's teaching on love, gently unfolded." },
+      { id: "FYM-2Ws6Wcc", title: "Love, Sex and Meditation", note: "On the relationship between physical love, emotional love, and the meditative dimension." }
+    ],
+    reflections: [
+      "Today, observe where your love quietly becomes possession. Not to judge it — simply to see it.",
+      "Notice the difference between needing someone and choosing them. Both can wear the same face.",
+      "When you feel love arise, ask: do I want to give, or do I want to receive? Both are honest. The seeing is what matters.",
+      "Sit with one person in your life. In silence. For five minutes. Notice what arrives when there is nothing to say."
+    ],
+    related: ["aloneness","freedom","attachment","awareness"]
+  },
+
+  aloneness: {
+    title: "Aloneness",
+    italic: "the company of oneself",
+    glyph: "○",
+    glow: "linear-gradient(135deg, #7a6a3a, #4f4220)",
+    eyebrow: "Path 02 · The Quiet Continent",
+    heroQuote: "Aloneness is the very fragrance of freedom. Loneliness is a state of being miserable about oneself; aloneness is a state of being celebratory about oneself.",
+    tags: ["loneliness","solitude","emptiness","silence","being single"],
+    essence: [
+      "Osho makes a distinction so simple it feels like an exhale. Loneliness, he says, is the experience of missing the other. Aloneness is the experience of meeting yourself. Same room, same silence, completely different inner climate.",
+      "Most people have never tried to be with themselves without a screen, a conversation, a craving, a task. The moment the noise softens, a strange unease arrives — and immediately we reach for the phone, the friend, the fridge. Anything to fill the gap. Osho's invitation is radical: don't fill it. Stay in the gap a moment longer than is comfortable. The unease is not the truth of being alone. The unease is the unfamiliarity. Underneath it, like water under ice, is a deep, almost forgotten warmth.",
+      "Aloneness is not isolation. It is the soil where everything genuine in you grows — your creativity, your love, your laughter, your clarity. Without it, you become a chorus of other people's voices wearing your face. With it, you finally arrive home, and discover that home was never empty. It was simply waiting for you."
+    ],
+    modern: [
+      { ico: "❍", h: "The Crowded Loneliness", p: "You can be surrounded by people and starving inside. Osho says this is the most common form of modern loneliness — we have neighbours but no neighbour to ourselves." },
+      { ico: "❒", h: "The Phone as Escape", p: "Every notification is a small rescue from the present moment. Try this: when you reach for the phone next, pause five seconds. Just notice what you were running from." },
+      { ico: "✺", h: "Being Single Without Suffering", p: "Society sells partnership as completion. Osho turns it around — only one who has tasted their own aloneness can offer real love. Solitude is not a waiting room. It is the cathedral." },
+      { ico: "✽", h: "The Fear of Quiet Evenings", p: "A Friday alone need not be a failure. It is an opportunity most people will never give themselves: a few uninterrupted hours with their own being." },
+      { ico: "◐", h: "Solo Travel as Practice", p: "Travelling alone is not a substitute for friendship. It is the deliberate act of meeting yourself without the mirror of others. Many return home a little more whole." },
+      { ico: "◈", h: "The Quiet Strength", p: "People who are comfortable in their own aloneness become magnetic — not because they need no one, but because their love no longer comes from need. There is no greater attraction than that inner steadiness." }
+    ],
+    quotes: [
+      { text: "Aloneness is the very fragrance of freedom. Loneliness is a state of being miserable about oneself; aloneness is a state of being celebratory about oneself.", tag: "The central distinction", featured: true },
+      { text: "Be alone. Be utterly alone. And from that utter aloneness arises an immense beauty. From that aloneness flowers love.", tag: "On the source of love" },
+      { text: "The capacity to be alone is the capacity to love.", tag: "On intimacy" },
+      { text: "When you start enjoying your aloneness, when you start having a great love affair with yourself, you have arrived.", tag: "On arrival" },
+      { text: "Loneliness is missing the other. Aloneness is finding oneself.", tag: "On clarity" },
+      { text: "The deepest experience in the world is to be alone — to be utterly alone. It is the most beautiful experience.", tag: "On depth" },
+      { text: "Once you have tasted aloneness, you have tasted something divine.", tag: "On the sacred" },
+      { text: "You are born alone, you will die alone. And between these two alonenesses, why are you running away from yourself?", tag: "On returning" },
+      { text: "The alone is a tremendous power; the alone is a magic.", tag: "On strength" },
+      { text: "In your aloneness, you are absolutely original. In the crowd, you are part of others.", tag: "On originality" }
+    ],
+    books: [
+      { title: "Love, Freedom, and Aloneness", author: "Osho", summary: "Why aloneness is not the absence of love but its very condition. The book unfolds the paradox: only by being whole alone can you truly meet another.", relevance: "For anyone confusing solitude with failure.", theme: "amber" },
+      { title: "Aloneness", author: "Osho", summary: "A small, focused gem. Direct talks on transforming loneliness into the rich, creative aloneness from which everything genuine in you grows.", relevance: "When you cannot stand silence.", theme: "olive" },
+      { title: "The Wisdom of the Sands", author: "Osho", summary: "Commentaries on Sufi mystics who lived in vast deserts. The book teaches the inner geography of being one with oneself in any landscape.", relevance: "For long, quiet inner journeys.", theme: "sand" },
+      { title: "Meditation: The First and Last Freedom", author: "Osho", summary: "A practical companion that turns aloneness from a problem into a meditative resource. Many techniques begin precisely where loneliness ends.", relevance: "For those who want to practice.", theme: "deep" },
+      { title: "The Book of Understanding", author: "Osho", summary: "On the courage to stand alone in one's own truth — without leaning on tradition, opinion, or another's approval.", relevance: "For the courageous solitary mind.", theme: "sage" }
+    ],
+    videos: [
+      { id: "WgJV_ZbX-rE", title: "Aloneness vs Loneliness", note: "Osho explains, with characteristic gentleness, the single distinction that changes everything." },
+      { id: "WUTuvc3iYwI", title: "The Art of Being Alone", note: "A guided meditation on transforming the fear of solitude into its quiet joy." },
+      { id: "wKxgPS09Yzs", title: "Why Are You Afraid of Yourself?", note: "On the strange reluctance to meet one's own company, and the doorway it hides." }
+    ],
+    reflections: [
+      "Tonight, sit alone for ten minutes. No phone, no music, no agenda. Notice the first impulse to escape. Don't follow it. Just watch.",
+      "Spend an entire meal in silence with yourself. Taste the food. Notice if eating alone has been training you to rush. Slow down.",
+      "Walk for twenty minutes without your phone. Let yourself be the only company you have. Report back to yourself what you found.",
+      "Write a letter to yourself — as if you were a friend you have neglected for years. Apologise. Then listen for the reply."
+    ],
+    related: ["love","meditation","awareness","freedom"]
+  },
+
+  relationships: {
+    title: "Relationships",
+    italic: "the mirror of two beings",
+    glyph: "∞",
+    glow: "linear-gradient(135deg, #d9a441, #b66a1f)",
+    eyebrow: "Path 03 · The Sacred Mirror",
+    heroQuote: "Relationship is a mirror in which you can see yourself. A good relationship is one in which both persons grow.",
+    tags: ["intimacy","conflict","jealousy","commitment","partnership"],
+    essence: [
+      "Osho refuses to romanticise relationship and refuses to dismiss it. He treats it as one of the most demanding, most revealing spiritual practices available to ordinary people — far more confronting than any monastery. You cannot meditate your way past someone who knows where you are evasive, where you are afraid, where you still want to be admired.",
+      "His central reframe is this: a relationship is not for happiness. It is for awareness. Happiness is its occasional fruit, not its purpose. The moment you try to extract happiness from another human being you turn them into a vending machine, and you stand in front of them with coins of need, kicking the machine when it doesn't dispense. The relationships that suffer most are the ones we try hardest to make happy.",
+      "What relationship can offer, instead, is a luminous mirror. Every reaction the other triggers in you — every irritation, every jealousy, every closing of the heart — is information about yourself. If you can see this without blaming the mirror, the relationship becomes a moving meditation. Two people, both committed not to fixing each other, but to seeing themselves through each other, can grow at a speed that solitude alone rarely produces."
+    ],
+    modern: [
+      { ico: "❍", h: "Dating App Fatigue", p: "Endless choice quietly trains you to never commit, to always wonder what is one swipe away. Osho's medicine: depth, not quantity. One person met fully is a universe." },
+      { ico: "❒", h: "Performance vs Presence", p: "Modern relationships are often performances of being the ideal partner. Drop the costume. The relief of being seen as you are is greater than any applause." },
+      { ico: "✺", h: "Jealousy & Comparison", p: "Jealousy is not about the other. It is the trembling of one's own sense of worth. Address the trembling. The jealousy will quiet on its own." },
+      { ico: "✽", h: "Conflict as Information", p: "Don't run from the difficult conversation. Inside it is the doorway. Every argument is two egos discovering where they still need to soften." },
+      { ico: "◐", h: "The Long Relationship", p: "Years together can turn into a sleepwalk. The remedy is not novelty — it is fresh attention. Look at them tonight as if you had never seen them before." },
+      { ico: "◈", h: "Ending Without Bitterness", p: "When two people no longer help each other grow, parting is not failure. It is honesty. Osho honours this — love is not measured in duration but in truthfulness." }
+    ],
+    quotes: [
+      { text: "Relationship is a mirror in which you can see yourself.", tag: "On reflection", featured: true },
+      { text: "Two persons should be there in a relationship, not as two but as a melting and merging — and yet retaining their individuality.", tag: "On union" },
+      { text: "If you love a person, accept them as they are. Otherwise, do not call it love.", tag: "On acceptance" },
+      { text: "Don't try to make your partner like you. Two people are not meant to be one — they are meant to be two, dancing together.", tag: "On individuality" },
+      { text: "The quality of a relationship is determined by the consciousness of the two partners.", tag: "On consciousness" },
+      { text: "Jealousy is not love. Jealousy is the absence of love and the presence of fear.", tag: "On jealousy" },
+      { text: "Expectation is the mother of all disappointment. Love without expectation, and you will find a relationship without disappointment.", tag: "On expectation" },
+      { text: "Be a witness even to your relationship. Witness, and the deepest intimacy becomes possible.", tag: "On witnessing" },
+      { text: "Love is not about possessing the other. It is about being possessed by love itself.", tag: "On surrender" }
+    ],
+    books: [
+      { title: "Intimacy: Trusting Oneself and the Other", author: "Osho", summary: "On why we approach intimacy with hidden body armour — and how the body armour can be set down. A slow, kind, practical book.", relevance: "When closeness feels unsafe.", theme: "deep" },
+      { title: "Love, Freedom, and Aloneness", author: "Osho", summary: "The classic on how two complete beings make a far richer love than two needy halves. Foundational for any conscious relationship.", relevance: "Essential reading.", theme: "amber" },
+      { title: "The Tantra Vision", author: "Osho", summary: "His commentary on Saraha — using physical and emotional intimacy as direct meditation. Not a manual, a metamorphosis.", relevance: "For couples open to the sacred.", theme: "terracotta" },
+      { title: "Maturity: The Responsibility of Being Oneself", author: "Osho", summary: "Most relationships fail not for lack of love but for lack of maturity. This book examines what it means to actually be an adult in love.", relevance: "If old patterns keep repeating.", theme: "olive" },
+      { title: "Being in Love", author: "Osho", summary: "Practical, distilled answers to the questions real people bring to relationships — fear, fights, fading attraction, forgiveness.", relevance: "A daily companion.", theme: "sand" }
+    ],
+    videos: [
+      { id: "uJl5KSDtjqg", title: "The Art of Relationship", note: "Why relationships are the most overlooked spiritual practice — and how to begin treating them as one." },
+      { id: "x8u8wM-mYNc", title: "On Jealousy", note: "A clear, compassionate dissection of the jealous mind and what it is really asking for." },
+      { id: "Ji9qSuQapFY", title: "Love is Not a Relationship", note: "The classic talk that reframes everything most people assume about partnership." }
+    ],
+    reflections: [
+      "In your closest relationship, notice one thing today that you have been silently demanding. Just notice. Do nothing yet.",
+      "Have one honest conversation this week. Not a confrontation — an unveiling. Say something you have been hiding to protect the connection.",
+      "Look at your partner, friend, or parent today as if you were meeting them for the first time. Notice what you were no longer seeing.",
+      "Sit with the question: am I trying to change this person, or trying to grow alongside them?"
+    ],
+    related: ["love","aloneness","awareness","ego"]
+  },
+
+  awareness: {
+    title: "Awareness",
+    italic: "the eyes behind the eyes",
+    glyph: "◉",
+    glow: "linear-gradient(135deg, #8b7a4f, #5c4a28)",
+    eyebrow: "Path 04 · The Watcher on the Hill",
+    heroQuote: "Awareness is the greatest alchemy there is. Just go on becoming more and more aware, and you will find your life changing for the better in every possible dimension.",
+    tags: ["mindfulness","overthinking","presence","witnessing","clarity"],
+    essence: [
+      "Awareness, for Osho, is not a technique you do for twenty minutes in the morning. It is the most natural state of being human, currently obscured by an almost unbroken stream of thought. The whole journey is to step back, just a half-step, from the stream — to notice the noticing, to witness the witness.",
+      "Try it once, simply. Read this sentence. Now notice that you are reading. The one who notices is awareness. It has no shape, no opinion, no agenda. It does not judge the reader or the read. And yet — that single shift, from being inside the experience to being aware of the experience, is the entire spiritual journey in miniature.",
+      "What changes when awareness grows? Slowly, almost imperceptibly, everything. Anger arrives, you see it, it dissolves rather than detonates. A craving arises, you watch it, it loses its grip. A difficult conversation begins, you stay aware, and the words that come out are wiser than the ones that wanted to come out. Awareness does not fix life. It changes who is living it."
+    ],
+    modern: [
+      { ico: "❍", h: "Overthinking", p: "The mind that won't stop is not your enemy. It is simply unwatched. Sit at the edge of the stream and watch. The thoughts continue, but you are no longer drowning in them." },
+      { ico: "❒", h: "Scrolling on Autopilot", p: "Notice the moment your hand reaches for the phone before you decide to. That gap between impulse and action is the entire territory of awareness. Reclaim it." },
+      { ico: "✺", h: "Emotional Reactivity", p: "Awareness slows the trigger. When you can see your anger arise before it speaks, you have already won most of the fight you were about to start." },
+      { ico: "✽", h: "Decision Fatigue", p: "Most modern exhaustion is not from work — it is from unconscious choices. Bring awareness to small daily decisions and notice how much energy returns." },
+      { ico: "◐", h: "Anxiety & Future-Tripping", p: "Anxiety lives almost entirely in the future. Awareness lives only in the present. Bring one home to the other, and the storm thins." },
+      { ico: "◈", h: "The Always-On Life", p: "Awareness is the off-switch you cannot find on any device. Two conscious breaths can do what an hour of distraction cannot." }
+    ],
+    quotes: [
+      { text: "Awareness is the greatest alchemy there is.", tag: "On transformation", featured: true },
+      { text: "The moment you become aware, you become a witness. And the witness is the doorway to everything sacred.", tag: "On witnessing" },
+      { text: "Don't try to change yourself — you cannot. But you can become aware of yourself, and in awareness, change happens.", tag: "On effortless change" },
+      { text: "Be — don't try to become. Within this is contained all that is essential.", tag: "On being" },
+      { text: "Awareness needs no effort. The effort is in not being aware.", tag: "On naturalness" },
+      { text: "The mind is a beautiful servant, a dangerous master. Awareness reverses the order.", tag: "On the mind" },
+      { text: "Drop the thought — not the thinker. Then you will know who you really are.", tag: "On self-inquiry" },
+      { text: "Watching is the key. Watch your mind. Don't do anything — no repetition of mantra, no chant of God's name — just watch.", tag: "On meditation" },
+      { text: "When awareness arises, the past and the future disappear. Only this moment is.", tag: "On the present" }
+    ],
+    books: [
+      { title: "Awareness: The Key to Living in Balance", author: "Osho", summary: "Probably the single best introduction to the practice. Plain, patient, and astonishingly practical for the mind that won't sit still.", relevance: "If you read only one Osho book, read this.", theme: "olive" },
+      { title: "The Book of Secrets", author: "Osho", summary: "112 ancient meditation techniques from the Vigyan Bhairav Tantra, each unfolded by Osho with surgical clarity. A lifetime's practice between two covers.", relevance: "For the serious practitioner.", theme: "deep" },
+      { title: "Meditation: The First and Last Freedom", author: "Osho", summary: "A practical manual covering active and silent techniques. Written for the modern, busy, restless mind that other traditions don't quite reach.", relevance: "When you want to actually practice.", theme: "amber" },
+      { title: "The Discipline of Transcendence", author: "Osho", summary: "Commentaries on the Buddha's Dhammapada. The Buddha's path of awareness, decoded for the contemporary seeker.", relevance: "For Buddhist-leaning readers.", theme: "sand" },
+      { title: "The New Alchemy: To Turn You On", author: "Osho", summary: "His commentaries on Mabel Collins. Awareness presented as the inner alchemy that transmutes ordinary life into something luminous.", relevance: "For poetic minds.", theme: "sage" }
+    ],
+    videos: [
+      { id: "tUq8YO9PJ_o", title: "What is Awareness?", note: "The most direct answer Osho offers. Watch it twice." },
+      { id: "yqaHXKLRKzg", title: "Meditation is Awareness", note: "Untangling meditation from concentration, prayer and religion — what is actually left when all the techniques fall away." },
+      { id: "Bz_h2cIQXMc", title: "The Art of Witnessing", note: "On stepping back from the stream of thought, and the strange relief that follows." }
+    ],
+    reflections: [
+      "For one minute today, watch your breath. Don't change it. Just watch. Notice what wants to interrupt.",
+      "Before responding to one difficult message today, pause three full breaths. Notice the impulse to react. Choose, instead of being chosen.",
+      "Walk from one room to another with full attention. Feel the feet, the air, the door. Notice how rarely you actually arrive.",
+      "Tonight, before sleep, lie still and watch your thoughts as if they were clouds passing over a quiet sky. You are the sky."
+    ],
+    related: ["meditation","ego","aloneness","freedom"]
+  },
+
+  meditation: {
+    title: "Meditation",
+    italic: "the doorway of silence",
+    glyph: "卐",
+    glow: "linear-gradient(135deg, #c98a2b, #6e4a2a)",
+    eyebrow: "Path 05 · The Doorway of Silence",
+    heroQuote: "Meditation is not a way of making your mind silent. It is a way of entering into the silence that is already there, buried under the 50,000 thoughts the average person thinks every day.",
+    tags: ["overthinking","stress","anxiety","stillness","presence"],
+    essence: [
+      "Osho rescued meditation from its priestly image. In his hands it is neither a religious duty, nor a productivity hack, nor an achievement to add to one's identity. It is, more humbly, a return — to the natural silence that exists underneath the noise of the mind, the way the sky exists underneath the clouds.",
+      "He insisted that the modern mind cannot meditate the way an ancient monk did. We are too restless. Sitting still in lotus for an hour produces, for most, only sleepy frustration. So he devised active meditations — Dynamic, Kundalini, Nadabrahma — in which the body is first exhausted, the breath is stirred, the noise is released, and only then does the seeker sit. The silence arrives on its own, like dust settling in a still room.",
+      "But active or silent, fast or slow, all meditation is the same essence: witnessing without interfering. Watch the breath. Watch the body. Watch the thought. Watch the watcher. The mind quiets not because you forced it but because you stopped feeding it your attention. And in that gap — between two thoughts, between two breaths — you taste something for which the world has many names: presence, soul, being, God, no-mind. Osho's gift is to keep the names few and the experience near."
+    ],
+    modern: [
+      { ico: "❍", h: "The Burnt-Out Worker", p: "If you are too tired to sit still, sit still anyway — but with kindness. Even ten minutes of doing nothing is medicinal in a culture that punishes stillness." },
+      { ico: "❒", h: "Apps Aren't Enough", p: "Guided apps are a beautiful beginning, but they are training wheels. Real meditation is what you do when no voice is guiding you and no timer is running." },
+      { ico: "✺", h: "Anxiety Relief", p: "Anxiety is the body's protest against unprocessed life. Meditation does not silence anxiety — it gives the anxiety room to breathe, and slowly it forgets to come." },
+      { ico: "✽", h: "Sleep & Insomnia", p: "Most insomnia is yesterday refusing to leave the mind. A short evening meditation lets the day complete itself, so sleep can begin." },
+      { ico: "◐", h: "Meditation at Work", p: "You don't need a cushion. Three conscious breaths before opening an email is meditation. The setting matters less than the noticing." },
+      { ico: "◈", h: "The Hyperstimulated Mind", p: "The dopamine-soaked mind cannot sit still. Active meditations were designed precisely for it — burn the energy first, then enter the silence." }
+    ],
+    quotes: [
+      { text: "Meditation is not a way of making your mind silent. It is a way of entering into the silence that is already there.", tag: "On the silence beneath", featured: true },
+      { text: "Don't search for the truth. Just drop your opinions, and the truth will find you.", tag: "On surrender" },
+      { text: "Sit silently, doing nothing. The spring comes, and the grass grows by itself.", tag: "On effortlessness" },
+      { text: "Meditation is the only revolution. The outer revolutions change governments. The inner revolution changes the human being.", tag: "On inner change" },
+      { text: "The mind has a mind of its own. Meditation is to step back and notice that you are not the mind.", tag: "On the watcher" },
+      { text: "Meditation brings wisdom; lack of meditation leaves ignorance. Know well what leads you forward and what holds you back.", tag: "On the choice" },
+      { text: "Don't be against the mind. Be aware of it. Awareness dissolves what fighting strengthens.", tag: "On gentleness" },
+      { text: "Meditation is an adventure, the greatest adventure the human mind can undertake.", tag: "On adventure" },
+      { text: "When the mind is silent, the heart starts singing. And in that singing, you meet existence.", tag: "On the singing heart" }
+    ],
+    books: [
+      { title: "Meditation: The First and Last Freedom", author: "Osho", summary: "His most practical manual — covering Dynamic Meditation, Kundalini, Nadabrahma, Vipassana and more. The book that turned millions of restless minds into meditators.", relevance: "The single most useful starting point.", theme: "amber" },
+      { title: "The Book of Secrets", author: "Osho", summary: "112 ancient meditation techniques unfolded across hundreds of pages. There is, somewhere in this book, a technique that fits exactly your nature.", relevance: "A lifetime resource.", theme: "deep" },
+      { title: "The Orange Book", author: "Osho", summary: "A simpler, friendlier compilation of meditations — including instructions, timings, and the inner attitude each technique requires.", relevance: "If you prefer brevity.", theme: "terracotta" },
+      { title: "Yoga: The Alpha and the Omega", author: "Osho", summary: "Commentaries on Patanjali's Yoga Sutras. The classical map of inner experience, decoded by a contemporary mystic.", relevance: "For yoga practitioners.", theme: "sand" },
+      { title: "Dhyana: The Discipline of Transcendence", author: "Osho", summary: "On Buddha's Dhammapada — the steady, quiet path of insight meditation, made accessible without losing depth.", relevance: "For Buddhist-curious readers.", theme: "olive" }
+    ],
+    videos: [
+      { id: "yqaHXKLRKzg", title: "What is Meditation?", note: "Osho explains the misunderstanding most people have about meditation in under fifteen minutes." },
+      { id: "dRyP3z_-iVQ", title: "Dynamic Meditation Explained", note: "The famous active meditation — why he created it, and how to begin if you've never tried." },
+      { id: "tUq8YO9PJ_o", title: "The Watcher on the Hill", note: "The central image of his meditation teaching — being the one who watches, not the one who is watched." }
+    ],
+    reflections: [
+      "Tomorrow morning, before reaching for your phone, sit upright on the edge of the bed for three minutes. Just breathe. Notice how the day begins.",
+      "Try a meditation that doesn't suit you. If you are restless, try active. If you are quiet, try silent. The friction is where the practice deepens.",
+      "Pick one daily activity — brushing teeth, washing hands, climbing stairs — and meditate on it for a week. Full attention. Nothing else.",
+      "Find the gap between two thoughts. Don't manufacture it. Just notice that it is there. Live in it for one second longer each time."
+    ],
+    related: ["awareness","aloneness","freedom","joy"]
+  },
+
+  fear: {
+    title: "Fear",
+    italic: "the unfamiliar self",
+    glyph: "▲",
+    glow: "linear-gradient(135deg, #4a311c, #2c1d11)",
+    eyebrow: "Path 06 · The Frontier",
+    heroQuote: "Fear is just an absence of love. Don't fight the fear. Just bring more love to it, and the fear melts.",
+    tags: ["anxiety","fear of death","rejection","change","unknown"],
+    essence: [
+      "Osho's approach to fear is disarmingly gentle. He does not ask you to be brave. He does not give you techniques to suppress the trembling. He asks, simply: what is fear, really? When you stop running long enough to look, what do you actually find?",
+      "What you find, again and again, is that fear is information. Information about where you have invested your identity, your safety, your imagined future. Fear of rejection is information about where your self-worth is leased to others. Fear of failure is information about where you have confused who you are with what you do. Fear of death is information about how deeply you have not yet lived. Each fear, when met with honest attention, becomes a doorway.",
+      "But beneath all the particular fears, Osho points to something curious — a single, primal fear underlies them all: the fear of the unknown. The unknown is the territory you have not yet mapped, the moment you have not yet controlled, the version of yourself you have not yet met. To live a fearless life is not to feel no fear. It is to make friends with the unknown — to walk towards it with a steady curiosity, until one day you realise the unknown is simply the part of yourself you had not been brave enough to greet."
+    ],
+    modern: [
+      { ico: "❍", h: "Fear of Missing Out", p: "FOMO is the fear of a life you haven't even verified is real, lived by people you don't quite know. Most of what you fear missing isn't worth the missing." },
+      { ico: "❒", h: "Career Anxiety", p: "Most career fear is not about money — it is about identity. If your worth is tied to your job, every promotion and demotion will shake the ground beneath you." },
+      { ico: "✺", h: "Fear of Rejection", p: "Behind the fear of rejection is the unexamined assumption that you need everyone's approval to be okay. Question that assumption once, deeply. The fear loosens." },
+      { ico: "✽", h: "Health Anxiety", p: "Modern medicine has given us the gift of vigilance — and the curse of perpetual self-monitoring. Awareness is not the same as anxiety. One heals; the other harms." },
+      { ico: "◐", h: "Fear of Aloneness", p: "Many fears are merely the fear of being alone with oneself. Address the root and a forest of fears dies on its own." },
+      { ico: "◈", h: "Fear of Change", p: "Change is the only constant; the fear of it is the only suffering. The seed must surrender its form to become the tree. So with you." }
+    ],
+    quotes: [
+      { text: "Fear is just an absence of love. Don't fight the fear. Just bring more love to it, and the fear melts.", tag: "On the source", featured: true },
+      { text: "Whenever you are afraid, just go a little deeper into the fear, and you will find love. Love is hidden behind it.", tag: "On going through" },
+      { text: "The fear of the unknown is the fear of growth. To grow is to leave the known.", tag: "On growth" },
+      { text: "Courage is not the absence of fear. It is the same energy as fear — facing the unknown.", tag: "On courage" },
+      { text: "Don't be afraid of death. Be afraid of an unlived life.", tag: "On the deepest fear" },
+      { text: "Fear is created by the mind. The mind cannot exist without fear; fear is its food.", tag: "On the mind" },
+      { text: "The moment you accept your fear, you have already transcended it.", tag: "On acceptance" },
+      { text: "Every fear is a doorway. Behind it is the part of yourself you have not yet met.", tag: "On the doorway" },
+      { text: "When fear comes, breathe into it. Don't run. Don't fight. Simply be present with it. It will tell you what it has come to say.", tag: "On listening" }
+    ],
+    books: [
+      { title: "Courage: The Joy of Living Dangerously", author: "Osho", summary: "His most famous book on fear and its transcendence. Not by suppressing fear, but by transforming it into the raw energy of an alive, adventurous life.", relevance: "Foundational reading on fear.", theme: "terracotta" },
+      { title: "Fear: Understanding and Accepting the Insecurities of Life", author: "Osho", summary: "A direct, kind look at the architecture of fear in modern life — from anxiety to mortality — and the inner shift that dissolves it.", relevance: "For anyone living with anxiety.", theme: "deep" },
+      { title: "The Book of Understanding", author: "Osho", summary: "On stepping out of inherited beliefs and the safety of crowds. A book about the courage to think — and live — for oneself.", relevance: "If conformity is your prison.", theme: "amber" },
+      { title: "Freedom: The Courage to Be Yourself", author: "Osho", summary: "The companion to Courage. Reframes freedom as the willingness to lose the imagined safety of being who others want you to be.", relevance: "For the people-pleaser within.", theme: "sand" },
+      { title: "Awareness: The Key to Living in Balance", author: "Osho", summary: "The practical antidote to a fearful mind. Awareness, applied steadily, dissolves what willpower cannot touch.", relevance: "When fear has become a habit.", theme: "olive" }
+    ],
+    videos: [
+      { id: "qjp_9khTQs0", title: "On Fear", note: "Osho unpacks the architecture of fear and points to its single, unexpected medicine: awareness." },
+      { id: "8HBcJ_BoExk", title: "Fear of the Unknown", note: "On why the unknown is not your enemy — and how stepping into it expands the boundary of who you are." },
+      { id: "yPxQOAvxbjI", title: "Courage as Energy", note: "Courage is not the opposite of fear. It is the same energy used differently. A reframe that changes everything." }
+    ],
+    reflections: [
+      "Write down your three biggest fears. Beneath each one, ask: 'What am I afraid of losing?' Watch what you discover about your identity.",
+      "Today, do one small thing your fear has been quietly stopping you from doing. Not the big thing. The small one. See what shifts.",
+      "Sit with a fear for ten minutes without trying to solve it. Just keep it company. Notice how its grip changes when it is not opposed.",
+      "Ask yourself: 'Am I afraid of dying, or afraid of having not lived?' Sit with whichever answer arrives."
+    ],
+    related: ["awareness","freedom","ego","death"]
+  },
+
+  freedom: {
+    title: "Freedom",
+    italic: "the air of the inner sky",
+    glyph: "☼",
+    glow: "linear-gradient(135deg, #d9a441, #c66b3d)",
+    eyebrow: "Path 07 · The Inner Sky",
+    heroQuote: "Freedom is the highest value. If love is not giving you freedom, then it is not love. Freedom is a basic value, and everything else has to fit with it.",
+    tags: ["independence","identity","authenticity","conformity","liberation"],
+    essence: [
+      "Freedom, for Osho, is not a political slogan and not a personal lifestyle. It is the natural state of a consciousness that has stopped imprisoning itself. The cage is rarely the world. The cage is what we have agreed to believe about ourselves, about love, about success, about what is allowed.",
+      "He distinguishes three kinds of freedom. Freedom from — from rules, fathers, religions, fears. This is adolescent freedom, useful but incomplete. Freedom for — to create, to love, to build something meaningful. This is mature freedom. And finally, the deepest: just freedom. Not freedom from anything, not freedom for anything. Simply the unconditioned space of being, where no opinion has the power to define you and no role can confine you.",
+      "Most adult unhappiness, he suggests, is the slow grief of selling one's freedom in small instalments — for security, for approval, for the comfort of belonging. The work is not to rebel dramatically against the world. The work is much quieter: to recover one small piece of inner freedom at a time, until you wake up one morning and realise that no one — including yourself — owns you anymore."
+    ],
+    modern: [
+      { ico: "❍", h: "The Tyranny of Validation", p: "Every like is a small mortgage on your freedom. You start curating yourself for an audience and forget what you actually look like." },
+      { ico: "❒", h: "Quiet Quitting Your Own Life", p: "Many people are free on paper and imprisoned in practice — by the job they keep, the relationship they stay in, the identity they perform. Notice where you are leaking freedom." },
+      { ico: "✺", h: "Conformity in Disguise", p: "Modern life sells rebellion as identity — but every subculture is its own dress code. True freedom doesn't need a uniform." },
+      { ico: "✽", h: "Freedom in Relationships", p: "Love that limits is love mixed with fear. Real love trusts the other's freedom — even when it terrifies you." },
+      { ico: "◐", h: "Career as Cage", p: "If the thought of your job makes your shoulders rise, you have given more freedom than you meant to. Reclaim something small. Begin there." },
+      { ico: "◈", h: "Digital Bondage", p: "We are tethered to devices that promised to set us free. Choose one small space — a meal, a walk, the first hour — and keep it sovereign." }
+    ],
+    quotes: [
+      { text: "Freedom is the highest value. If love is not giving you freedom, then it is not love.", tag: "On love and freedom", featured: true },
+      { text: "The moment you accept yourself, you become free. The moment you compare, you become a slave.", tag: "On comparison" },
+      { text: "Freedom is not doing whatever you want. Freedom is being who you are.", tag: "On true freedom" },
+      { text: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.", tag: "On authenticity" },
+      { text: "A bird in a cage may have all comforts, but it cannot have freedom. Comfort and freedom are different.", tag: "On the trade-off" },
+      { text: "The only real prison is the prison of the mind. The only real freedom is the freedom of the mind.", tag: "On the inner prison" },
+      { text: "When you are free of the past, free of the future, only then are you in the present — and only the present is freedom.", tag: "On presence" },
+      { text: "Freedom needs courage. Slavery needs only obedience.", tag: "On courage" },
+      { text: "Don't seek freedom from anything. Seek freedom — the unconditioned state itself.", tag: "On the highest freedom" }
+    ],
+    books: [
+      { title: "Freedom: The Courage to Be Yourself", author: "Osho", summary: "The defining book on the three kinds of freedom — from, for, and just freedom. A patient unfolding of what it actually means to be free.", relevance: "Required reading on freedom.", theme: "amber" },
+      { title: "Love, Freedom, and Aloneness", author: "Osho", summary: "Returns again to the central insight: freedom is the soil in which love grows. Without it, even the most beautiful love begins to feel like a slow imprisonment.", relevance: "If your love feels heavy.", theme: "terracotta" },
+      { title: "The Rebel: The Very Salt of the Earth", author: "Osho", summary: "Distinguishes the revolutionary (who wants to overthrow systems) from the rebel (who refuses to be defined by any system). Provocative and tender at once.", relevance: "For the questioning mind.", theme: "deep" },
+      { title: "Courage: The Joy of Living Dangerously", author: "Osho", summary: "Because freedom requires courage. The book on how to walk into the unknown without the costume of certainty.", relevance: "Pairs perfectly with Freedom.", theme: "sand" },
+      { title: "The Book of Understanding", author: "Osho", summary: "On the freedom that arises when one stops borrowing identity from religion, tradition, or opinion. A book to be read slowly.", relevance: "For the philosophical mind.", theme: "olive" }
+    ],
+    videos: [
+      { id: "8HBcJ_BoExk", title: "On Freedom", note: "The clearest articulation of his three-layered model of freedom, in a single short talk." },
+      { id: "u4ZoJKF_VuA", title: "Love, Freedom & Possession", note: "Why love that takes away freedom is love only in name — and what real love does instead." },
+      { id: "yPxQOAvxbjI", title: "Be Yourself", note: "On the strange social pressure to be someone else, and the quiet liberation of finally being who you are." }
+    ],
+    reflections: [
+      "Name one small freedom you have quietly given up — for comfort, for approval, for safety. Today, take a single step to reclaim it.",
+      "Notice one place in your life where you say yes when you mean no. The freedom to say no is the deepest social freedom.",
+      "Ask yourself: 'Who would I be if no one's opinion mattered for one full day?' Then live that day, gently.",
+      "Look at someone you love. Ask honestly: 'Am I giving them freedom, or possessing them?' The answer might rearrange your life."
+    ],
+    related: ["love","aloneness","ego","awareness"]
+  },
+
+  ego: {
+    title: "Ego",
+    italic: "the borrowed self",
+    glyph: "✦",
+    glow: "linear-gradient(135deg, #6e4a2a, #4a311c)",
+    eyebrow: "Path 08 · The Costume of the Self",
+    heroQuote: "The ego is a false centre. It is not your real self. Your real self is hidden behind it. The ego is a borrowed centre — given by the society, by the parents, by the education.",
+    tags: ["identity","pride","comparison","insecurity","arrogance"],
+    essence: [
+      "Osho draws a careful distinction that almost every other teaching blurs. The ego is not a villain to be destroyed. The ego is a costume — assembled in childhood from compliments, criticisms, comparisons, expectations — that you have worn so long you have forgotten it is a costume. Underneath is the real self, untouched and unborrowed.",
+      "The trouble begins when the costume forgets it is a costume. It starts running the life. It chooses your career to impress people who don't matter, your partner to win arguments you didn't need to win, your opinions to maintain a self-image you didn't even choose. Everything becomes about defending this fragile, beautiful, exhausting construction. Even your spirituality becomes another feather in its cap.",
+      "The work, then, is not to crush the ego — that only produces a spiritual ego, which is the most stubborn variety. The work is to see the ego in operation, gently and clearly, until it becomes transparent. When you can see the costume, you are no longer wearing it. And underneath, waiting patiently, has always been the real self — quieter, freer, lighter than anything the ego ever performed."
+    ],
+    modern: [
+      { ico: "❍", h: "The Curated Self", p: "Social media is the ego's favourite gym. Every post is a small audition for the self we wish we were. Notice the gap between the post and the person." },
+      { ico: "❒", h: "Comparison as Suffering", p: "The ego thrives on comparison — it cannot exist without measuring itself against others. Stop measuring for one hour. Notice the relief." },
+      { ico: "✺", h: "Status Anxiety", p: "Modern status games are infinite — there is always someone richer, smarter, more followed. The ego cannot win this game. It can only stop playing." },
+      { ico: "✽", h: "Being Right vs Being Free", p: "The ego would rather be right than be happy. Notice in your next argument which one you are choosing." },
+      { ico: "◐", h: "The Achievement Trap", p: "Every achievement is the ego asking, 'Now am I enough?' The answer never lasts. The next achievement is already being negotiated. Step out." },
+      { ico: "◈", h: "Spiritual Ego", p: "The trickiest of all. The ego that has read every book on letting go and now feels superior to those who haven't. Watch it. Smile at it. Move on." }
+    ],
+    quotes: [
+      { text: "The ego is a false centre. It is not your real self.", tag: "On the false self", featured: true },
+      { text: "The ego is your enemy. The ego is what stands between you and yourself.", tag: "On the obstacle" },
+      { text: "Drop the ego, and you have dropped a great burden. You will feel weightless.", tag: "On lightness" },
+      { text: "The ego cannot live without comparison. The real self does not need to compare — it simply is.", tag: "On comparison" },
+      { text: "Humility is not pretending to be small. It is being so authentic that the question of size never arises.", tag: "On real humility" },
+      { text: "The bigger your ego, the smaller your real self becomes in your own eyes.", tag: "On the inverse" },
+      { text: "When you say 'I' with awareness, it is being. When you say 'I' to defend yourself, it is ego.", tag: "On the two I's" },
+      { text: "The greatest moment in life is when the ego dissolves and the real self is recognised.", tag: "On recognition" },
+      { text: "Arrogance is the ego protecting itself. Humility is the real self breathing freely.", tag: "On posture" }
+    ],
+    books: [
+      { title: "From Misery to Enlightenment", author: "Osho", summary: "Direct, sometimes confrontational talks on the ego's many disguises and how it produces almost all human suffering. Not a comforting book — a clarifying one.", relevance: "When you are ready to see clearly.", theme: "deep" },
+      { title: "Maturity: The Responsibility of Being Oneself", author: "Osho", summary: "On the difference between an inflated personality (ego) and an authentic individuality (real self). Subtle, important, and unforgettable.", relevance: "Foundational text on identity.", theme: "olive" },
+      { title: "Beyond Psychology", author: "Osho", summary: "Drops the ego at the centre of all psychology and offers a vision of the human being beyond the borrowed centre of the self.", relevance: "For psychology-curious readers.", theme: "sand" },
+      { title: "The Book of Wisdom", author: "Osho", summary: "Commentaries on Atisha's seven points of mind training — many of which are precise instruments for noticing the ego's tricks.", relevance: "For the disciplined seeker.", theme: "terracotta" },
+      { title: "I Am That", author: "Osho", summary: "Commentaries on the Isa Upanishad. Beautiful, ancient, and uncompromising on the real self that exists prior to all identity.", relevance: "For Vedanta-leaning minds.", theme: "amber" }
+    ],
+    videos: [
+      { id: "tUq8YO9PJ_o", title: "What is the Ego?", note: "The cleanest twenty-minute introduction Osho gives on the architecture of the false self." },
+      { id: "wKxgPS09Yzs", title: "Dropping the Ego", note: "Why fighting the ego strengthens it — and the gentle, paradoxical art of letting it fall on its own." },
+      { id: "qjp_9khTQs0", title: "Ego and Insecurity", note: "On the strange fact that the more inflated the ego, the more insecure the person. A reframe that changes how you see arrogance." }
+    ],
+    reflections: [
+      "Today, notice one moment when you wanted to be admired. Don't change anything. Just notice. The seeing is the medicine.",
+      "Have one conversation today without trying to be impressive. Not interesting. Not funny. Not wise. Just present. Notice the relief.",
+      "Catch yourself comparing — even once. Beneath the comparison is a small insecurity. Address the insecurity directly. The comparison ends.",
+      "Ask: 'If no one ever knew about this accomplishment, would I still want it?' The answer reveals where the ego is driving."
+    ],
+    related: ["awareness","freedom","love","relationships"]
+  },
+
+  death: {
+    title: "Death",
+    italic: "the great teacher",
+    glyph: "✣",
+    glow: "linear-gradient(135deg, #2c1d11, #4a311c)",
+    eyebrow: "Path 09 · The Great Teacher",
+    heroQuote: "Death is not the opposite of life. Life has no opposite. The opposite of death is birth. Life continues — beyond birth, beyond death.",
+    tags: ["mortality","grief","impermanence","loss","meaning"],
+    essence: [
+      "Most of the world has organised itself around the careful avoidance of one fact: we will die. Osho proposes, with surprising tenderness, that this avoidance is the source of nearly all our anxiety. The fear we never face structures the life we never quite live.",
+      "He invites the opposite. Befriend death, he says. Sit with it. Notice that the leaves fall, the day ends, the breath you just took is gone forever. Notice it without sorrow — simply as the rhythm of existence. The wave rises and falls. The flame burns and goes out. To remember this is not morbid; it is the most life-affirming thing a person can do. The mind that has not faced its mortality cannot fully taste its morning tea.",
+      "And he goes further still. Death, in his vision, is not the opposite of life — it is the opposite of birth. Both are events within a vast continuum of being that has neither beginning nor end. When the form falls away, what was alive in the form remains. Whether one calls this consciousness, soul, awareness, or simply being is not important. What is important is that the fear of an absolute ending dissolves, and in its place comes a strange, quiet gratitude for this brief, precious form."
+    ],
+    modern: [
+      { ico: "❍", h: "Death Avoidance", p: "Modern culture hides the dying behind hospital walls and the dead behind cosmetic make-up. Reintroduce death gently — and life regains its weight." },
+      { ico: "❒", h: "Living on Autopilot", p: "If you knew this year was your last, what would you stop doing? What would you finally start? Most of life is waiting for a deadline that never feels close enough." },
+      { ico: "✺", h: "Grief in a Hurried World", p: "Grief takes the time it takes. Our culture grants three days and expects normalcy. Honour your grief slowly. It is love refusing to leave." },
+      { ico: "✽", h: "Fear of Aging", p: "The fear of aging is the fear of losing the version of yourself the ego is attached to. Beneath that loss is a deeper self that does not age." },
+      { ico: "◐", h: "Meaning in Mortality", p: "What gives life meaning is precisely that it ends. An eternal life would be a dull life. Mortality is the spice — bitter, but indispensable." },
+      { ico: "◈", h: "Loss of a Loved One", p: "When someone close dies, a part of you dies with them. Honour that part. Let it teach you what it knew before it left." }
+    ],
+    quotes: [
+      { text: "Death is not the opposite of life. Life has no opposite. The opposite of death is birth.", tag: "On the continuum", featured: true },
+      { text: "Don't be afraid of death. Be afraid of an unlived life.", tag: "On the deeper fear" },
+      { text: "If you know how to live, you will know how to die. Living rightly is the only preparation for death.", tag: "On living rightly" },
+      { text: "Death is a great teacher. It teaches what nothing else can: the preciousness of this moment.", tag: "On the teacher" },
+      { text: "Meditate on death. Not morbidly — meditatively. Notice that every breath is a small death and a small birth.", tag: "On the practice" },
+      { text: "The fear of death is the fear of having not lived. Live, and death loses its sting.", tag: "On living fully" },
+      { text: "Death is the doorway to the eternal. The body falls; consciousness continues.", tag: "On the doorway" },
+      { text: "Every moment dies and is reborn. To resist this is to resist life itself.", tag: "On impermanence" }
+    ],
+    books: [
+      { title: "Living Dangerously", author: "Osho", summary: "On living as if death were near — not from morbidity, but from a wakeful intensity that ordinary safety cannot afford.", relevance: "When you feel half-alive.", theme: "deep" },
+      { title: "Joy: The Happiness That Comes from Within", author: "Osho", summary: "Counter-intuitively, his book on joy is also one of his clearest meditations on death — because real joy includes the impermanence of everything.", relevance: "For grief and gladness alike.", theme: "amber" },
+      { title: "And Now, And Here: On Death, Dying and Past Lives", author: "Osho", summary: "His most direct, sustained engagement with the subject. Talks on conscious dying, on the moment of death, and on what may continue.", relevance: "Essential on mortality.", theme: "terracotta" },
+      { title: "Death: The Greatest Fiction", author: "Osho", summary: "A short, provocative inquiry into the assumption that death is what we have been told it is. He invites the reader to look — and discover something else.", relevance: "For the questioning mind.", theme: "sand" },
+      { title: "Tao: The Pathless Path", author: "Osho", summary: "Taoist commentaries that approach death not as enemy but as the natural rhythm of all things. A calming, accepting book.", relevance: "For peace with impermanence.", theme: "olive" }
+    ],
+    videos: [
+      { id: "Y_VbAyZN8eM", title: "On Death", note: "Osho's clearest, most consoling talk on what death is and is not." },
+      { id: "yPxQOAvxbjI", title: "How to Die", note: "On conscious dying — a strange, beautiful subject he handles with care and humour." },
+      { id: "u4ZoJKF_VuA", title: "Grief and Letting Go", note: "On honouring grief without being defined by it." }
+    ],
+    reflections: [
+      "Imagine, for one quiet minute, that this is your last year. What changes? What softens? What suddenly matters less?",
+      "Visit a place where things end — a graveyard, a beach at low tide, an old tree. Sit with the ending. Notice life's flavour shift.",
+      "Tonight, before sleep, allow this thought: 'I may not wake.' Not with fear. With sweetness. Sleep arrives differently.",
+      "Tell one person what you would have wanted to tell them at your funeral. Don't wait. The funeral is too late."
+    ],
+    related: ["awareness","fear","freedom","joy"]
+  },
+
+  joy: {
+    title: "Joy",
+    italic: "the natural fragrance",
+    glyph: "✺",
+    glow: "linear-gradient(135deg, #d9a441, #b66a1f)",
+    eyebrow: "Path 10 · The Natural Fragrance",
+    heroQuote: "Joy is the natural state of consciousness. Sadness is unnatural. We have been taught the opposite — but examine your own being, and you will see.",
+    tags: ["happiness","celebration","gratitude","sadness","contentment"],
+    essence: [
+      "Osho refuses to treat joy as a reward earned through good behaviour, hard work, or spiritual attainment. He treats it as the natural climate of consciousness — what arises spontaneously when nothing is interfering. Joy is not what we achieve. It is what we stop blocking.",
+      "Most people, he observes, have been trained from childhood to postpone joy. Joy when the grades are good. Joy when the job is right. Joy when the partner is found, the house is bought, the children are settled. The postponement becomes a habit so deep that even when conditions are perfect, the mind cannot rest in joy — it immediately produces a new condition. Joy is always one more milestone away.",
+      "His invitation is to reverse the direction. Joy is not the destination at the end of a series of achievements. Joy is the climate from which one acts. A person who has tasted their own natural joy works, loves, grieves, fails, succeeds — all from the same quiet abundance. Sadness still passes through. Difficulty still arrives. But the underlying ground is no longer a poverty waiting to be solved. It is a richness that does not depend on the weather."
+    ],
+    modern: [
+      { ico: "❍", h: "The Postponed Life", p: "If you cannot find joy in this ordinary Tuesday, you will not find it in any future you are racing toward. The future arrives wearing the same mind." },
+      { ico: "❒", h: "Consumerism as Substitute", p: "Modern life sells us joy in packages. The package opens, the joy lasts an hour, the next purchase is already being researched. The hunger is not for objects." },
+      { ico: "✺", h: "Comparison Kills Joy", p: "Joy in your life cannot survive your comparison of it with someone else's curated version. Close the app. Look around. Notice what is actually here." },
+      { ico: "✽", h: "Joy and Sadness Together", p: "Real joy does not exclude sadness. It includes it. A person fully alive feels both — sometimes in the same hour — and welcomes them as the natural weather of being." },
+      { ico: "◐", h: "Small Daily Joys", p: "Big joys are rare. Small joys are everywhere — a sip of tea, an unexpected breeze, a stranger's smile. Train the eye. The world is more generous than the mind reports." },
+      { ico: "◈", h: "Burnout and Recovery", p: "Burnout is the body refusing to keep producing joy under conditions that drain it. Listen. The remedy is not productivity. It is space." }
+    ],
+    quotes: [
+      { text: "Joy is the natural state of consciousness. Sadness is unnatural.", tag: "On the natural state", featured: true },
+      { text: "Celebrate. Celebrate life. Each moment is precious. Each moment is a gift.", tag: "On celebration" },
+      { text: "The capacity to be happy is the capacity to be alone, to be silent, to be empty.", tag: "On inner abundance" },
+      { text: "Don't postpone life. This moment is the only life there is.", tag: "On now" },
+      { text: "Joy is not in things; joy is in us. Things only reflect what is already there.", tag: "On the inner source" },
+      { text: "If you can dance, dance. If you cannot dance — at least clap. Joy is contagious; let yourself catch it.", tag: "On contagion" },
+      { text: "Suffering is a habit; joy is the original nature. Drop the habit and the original returns.", tag: "On returning" },
+      { text: "Sadness gives depth. Joy gives height. Both make a complete human being.", tag: "On wholeness" },
+      { text: "Find one small joy each day, and the year quietly transforms.", tag: "On accumulation" }
+    ],
+    books: [
+      { title: "Joy: The Happiness That Comes from Within", author: "Osho", summary: "His central book on joy as the natural state. Patient, practical, and unsentimental — joy here is not a mood but a way of being.", relevance: "Foundational text on joy.", theme: "amber" },
+      { title: "The Empty Boat", author: "Osho", summary: "Commentaries on Chuang Tzu — the laughing Taoist sage. A book that turns even the heaviest subjects light, without ever becoming shallow.", relevance: "When life feels too serious.", theme: "sand" },
+      { title: "The Mustard Seed", author: "Osho", summary: "Commentaries on the Gospel of Thomas. Joy as the secret teaching of Jesus, recovered with surprising freshness.", relevance: "For Christian-curious readers.", theme: "terracotta" },
+      { title: "Krishna: The Man and His Philosophy", author: "Osho", summary: "On Krishna as the archetype of the joyful, dancing, integrated human being — and what it would mean to live like him in the modern world.", relevance: "For the playful seeker.", theme: "deep" },
+      { title: "Zen: Its History and Teachings", author: "Osho", summary: "Zen's laughter has always been a doorway to joy. The book traces the lineage and unfolds the spirit of the laughing masters.", relevance: "For Zen-leaning hearts.", theme: "olive" }
+    ],
+    videos: [
+      { id: "u4ZoJKF_VuA", title: "On Joy", note: "Osho's most quoted talk on joy as the natural state, hidden beneath layers of cultural sadness." },
+      { id: "yqaHXKLRKzg", title: "Celebration as Spiritual Practice", note: "Why he made celebration central to his teaching — and how to celebrate without manufacturing." },
+      { id: "WUTuvc3iYwI", title: "Small Joys, Large Life", note: "On reclaiming attention from the future and giving it to the small, alive present." }
+    ],
+    reflections: [
+      "Today, find three small joys before you go to sleep. Write them down. Watch how the act of noticing changes the day.",
+      "When was the last time you laughed for no reason? Find a reason today — or none — and let yourself laugh anyway.",
+      "Try celebrating something tiny — a meal cooked well, a problem solved, a moment of sunlight on the floor. Celebration is a muscle.",
+      "Spend one hour today doing only things that bring you joy. Not productive, not strategic — just joyful. Notice what changes."
+    ],
+    related: ["awareness","love","freedom","meditation"]
+  }
+};
+
+/* Path grid visual order with size variants for editorial layout */
+const PATHS_ORDER = [
+  { key: "love",         size: "size-lg",   sub: "the art of inner abundance" },
+  { key: "aloneness",    size: "size-md",   sub: "the company of oneself" },
+  { key: "awareness",    size: "size-md",   sub: "the eyes behind the eyes" },
+  { key: "meditation",   size: "size-wide", sub: "the doorway of silence" },
+  { key: "freedom",      size: "size-md",   sub: "the air of the inner sky" },
+  { key: "relationships",size: "size-sm",   sub: "the mirror of two beings" },
+  { key: "fear",         size: "size-tall", sub: "the unfamiliar self" },
+  { key: "ego",          size: "size-md",   sub: "the borrowed self" },
+  { key: "death",        size: "size-sm",   sub: "the great teacher" },
+  { key: "joy",          size: "size-md",   sub: "the natural fragrance" }
+];
+
+/* ============================================================
+   SEARCH KEYWORD MAP — emotional intelligence engine
+   ============================================================ */
+const SEARCH_MAP = {
+  // direct
+  "love": ["love","relationships"],
+  "aloneness": ["aloneness"],
+  "alone": ["aloneness"],
+  "solitude": ["aloneness","meditation"],
+  "relationship": ["relationships","love"],
+  "relationships": ["relationships","love"],
+  "awareness": ["awareness","meditation"],
+  "meditation": ["meditation","awareness"],
+  "meditate": ["meditation","awareness"],
+  "fear": ["fear","awareness"],
+  "freedom": ["freedom","love"],
+  "free": ["freedom"],
+  "ego": ["ego","awareness"],
+  "death": ["death","freedom"],
+  "joy": ["joy","meditation"],
+  "happy": ["joy","awareness"],
+  "happiness": ["joy","love"],
+
+  // emotional translations
+  "heartbreak": ["love","aloneness","freedom"],
+  "breakup": ["love","aloneness","freedom"],
+  "lonely": ["aloneness","meditation","awareness"],
+  "loneliness": ["aloneness","meditation","awareness"],
+  "lonelyness": ["aloneness","meditation","awareness"],
+  "single": ["aloneness","freedom"],
+  "alone time": ["aloneness","meditation"],
+  "overthinking": ["meditation","awareness","ego"],
+  "overthink": ["meditation","awareness","ego"],
+  "thinking too much": ["meditation","awareness"],
+  "anxiety": ["meditation","awareness","fear"],
+  "anxious": ["meditation","awareness","fear"],
+  "panic": ["meditation","fear","awareness"],
+  "stress": ["meditation","awareness","joy"],
+  "stressed": ["meditation","awareness","joy"],
+  "burnout": ["meditation","joy","awareness"],
+  "tired": ["meditation","joy","awareness"],
+  "attachment": ["love","freedom","ego"],
+  "attached": ["love","freedom","ego"],
+  "jealous": ["ego","love","awareness"],
+  "jealousy": ["ego","love","awareness"],
+  "envy": ["ego","awareness"],
+  "comparison": ["ego","freedom","awareness"],
+  "comparing": ["ego","freedom","awareness"],
+  "sad": ["joy","meditation","awareness"],
+  "sadness": ["joy","meditation","awareness"],
+  "depressed": ["joy","awareness","meditation"],
+  "depression": ["joy","awareness","meditation"],
+  "empty": ["aloneness","awareness","meditation"],
+  "emptiness": ["aloneness","awareness","meditation"],
+  "identity": ["ego","freedom","awareness"],
+  "identity crisis": ["ego","freedom","awareness"],
+  "who am i": ["awareness","ego","freedom"],
+  "purpose": ["awareness","freedom","joy"],
+  "meaning": ["death","awareness","joy"],
+  "grief": ["death","love","awareness"],
+  "loss": ["death","love","aloneness"],
+  "mortality": ["death","awareness"],
+  "dying": ["death","fear","awareness"],
+  "rejected": ["fear","ego","love"],
+  "rejection": ["fear","ego","love"],
+  "validation": ["ego","awareness","freedom"],
+  "approval": ["ego","freedom","awareness"],
+  "people pleasing": ["ego","freedom","awareness"],
+  "boundaries": ["freedom","relationships","ego"],
+  "control": ["fear","ego","freedom"],
+  "letting go": ["freedom","love","awareness"],
+  "trapped": ["freedom","fear","ego"],
+  "stuck": ["freedom","awareness","fear"],
+  "change": ["fear","freedom","awareness"],
+  "fomo": ["fear","ego","awareness"],
+  "missing out": ["fear","awareness","joy"],
+  "social media": ["ego","awareness","freedom"],
+  "scrolling": ["awareness","meditation","ego"],
+  "phone addiction": ["awareness","meditation","freedom"],
+  "dating": ["love","relationships","aloneness"],
+  "tinder": ["love","relationships","ego"],
+  "marriage": ["relationships","love","freedom"],
+  "divorce": ["relationships","aloneness","freedom"],
+  "career": ["ego","freedom","fear"],
+  "job": ["freedom","ego","awareness"],
+  "money": ["fear","freedom","ego"],
+  "success": ["ego","joy","freedom"],
+  "failure": ["fear","ego","awareness"],
+  "calm": ["meditation","awareness","joy"],
+  "peace": ["meditation","aloneness","joy"],
+  "silence": ["meditation","aloneness","awareness"],
+  "stillness": ["meditation","awareness","aloneness"],
+  "present": ["awareness","meditation","joy"],
+  "now": ["awareness","meditation","joy"],
+  "anger": ["awareness","ego","fear"],
+  "angry": ["awareness","ego","fear"],
+  "guilt": ["awareness","freedom","ego"],
+  "shame": ["awareness","ego","love"],
+  "self love": ["love","aloneness","awareness"],
+  "self worth": ["ego","awareness","love"],
+  "confidence": ["awareness","freedom","ego"]
+};
+
+/* ============================================================
+   DAILY CONTEMPLATIONS
+   ============================================================ */
+const CONTEMPLATIONS = [
+  "Today, observe the gap between two thoughts. That gap is you.",
+  "Notice where your love quietly becomes possession. Do not judge — simply see.",
+  "Take three conscious breaths before opening any screen today.",
+  "When fear arises today, breathe into it. Ask: what am I afraid of losing?",
+  "Find one small joy before the day ends. Write it down.",
+  "Have one honest conversation today. Say the thing you have been hiding.",
+  "Walk twenty minutes without your phone. Let yourself be your only company.",
+  "Notice the first impulse to escape silence today. Do not follow it.",
+  "Look at someone you love as if you were meeting them for the first time.",
+  "Catch one comparison today. Beneath it is a small insecurity. Address that instead.",
+  "Sit alone for ten minutes tonight. No phone, no music, no agenda.",
+  "Before reacting today, pause three breaths. Choose, instead of being chosen.",
+  "Ask: am I afraid of dying, or afraid of having not lived?",
+  "Reclaim one small freedom you have quietly given up. Even a tiny one.",
+  "Today, do one thing solely for the joy of it — not for any audience.",
+  "Notice when you say yes and mean no. The freedom to say no is the deepest social freedom.",
+  "Pick one daily activity and do it with full attention for the whole day.",
+  "Watch your thoughts as clouds passing over a quiet sky. You are the sky.",
+  "Whom have you been performing for? Today, be authentic with one person.",
+  "Find the gap between two breaths. Live there for one second longer each time."
+];
+
+/* ============================================================
+   PARTICLES
+   ============================================================ */
+function spawnDust(){
+  const wrap = document.getElementById('dust');
+  const N = window.innerWidth < 720 ? 22 : 40;
+  for(let i=0;i<N;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + 'vw';
+    const dur = 18 + Math.random()*22;
+    const delay = -Math.random()*dur;
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = delay + 's';
+    const size = 1 + Math.random()*3;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.opacity = (0.3 + Math.random()*0.6);
+    wrap.appendChild(s);
+  }
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+function toggleMenu(){ nav.classList.toggle('menu-open'); }
+function scrollToId(id){
+  nav.classList.remove('menu-open');
+  document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function scrollToTop(){ window.scrollTo({top: 0, behavior: 'smooth'}); }
+function focusSearch(){
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(() => document.getElementById('search').focus(), 700);
+}
+
+/* ============================================================
+   ROTATING PLACEHOLDER
+   ============================================================ */
+const rotatingPhrases = [
+  "Search loneliness, attachment, freedom…",
+  "Explore awareness, ego, silence…",
+  "What is your mind seeking today?",
+  "Try: heartbreak · overthinking · jealousy",
+  "Reflect on love, fear, joy…"
+];
+let rIdx = 0;
+setInterval(() => {
+  const el = document.getElementById('rotating');
+  if(!el) return;
+  el.style.opacity = 0;
+  setTimeout(() => {
+    rIdx = (rIdx+1) % rotatingPhrases.length;
+    el.textContent = rotatingPhrases[rIdx];
+    el.style.transition = 'opacity .8s ease';
+    el.style.opacity = .7;
+  }, 700);
+}, 4500);
+
+/* ============================================================
+   PATHS GRID
+   ============================================================ */
+function buildPaths(){
+  const grid = document.getElementById('pathsGrid');
+  const num = (n) => 'No. ' + String(n).padStart(2,'0');
+  let html = '';
+  PATHS_ORDER.forEach((p, i) => {
+    const data = KB[p.key];
+    const tags = data.tags.slice(0,3).map(t => '<span>'+t+'</span>').join('');
+    html += `
+      <a class="path-card ${p.size}" onclick="openExperience('${p.key}')">
+        <div class="showcase" style="background:${data.glow};"></div>
+        <div class="path-num">${num(i+1)}</div>
+        <div class="path-glyph">${data.glyph}</div>
+        <h3 class="path-title">${data.title}</h3>
+        <div class="path-sub">${p.sub}</div>
+        <div class="path-tags">${tags}</div>
+      </a>
+    `;
+  });
+  grid.innerHTML = html;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('searchResults');
+
+function searchKeys(q){
+  q = q.toLowerCase().trim();
+  if(!q) return [];
+
+  // Exact direct match
+  if(SEARCH_MAP[q]) return SEARCH_MAP[q];
+
+  // Direct category match
+  if(KB[q]) return [q];
+
+  // Partial match against keys
+  const matches = new Set();
+  for(const key in SEARCH_MAP){
+    if(key.includes(q) || q.includes(key)){
+      SEARCH_MAP[key].forEach(c => matches.add(c));
+    }
+  }
+  // also category names
+  for(const cat in KB){
+    if(cat.includes(q) || q.includes(cat)) matches.add(cat);
+    if(KB[cat].title.toLowerCase().includes(q)) matches.add(cat);
+    KB[cat].tags.forEach(t => { if(t.toLowerCase().includes(q) || q.includes(t.toLowerCase())) matches.add(cat); });
+  }
+  return Array.from(matches);
+}
+
+function renderResults(q){
+  if(!q.trim()){ searchResults.classList.remove('open'); searchResults.innerHTML = ''; return; }
+  const cats = searchKeys(q);
+  if(!cats.length){
+    searchResults.innerHTML = '<div class="search-empty">Nothing surfaces — try <em>loneliness</em>, <em>love</em>, <em>fear</em>, or <em>overthinking</em>.</div>';
+    searchResults.classList.add('open');
+    return;
+  }
+  let html = '<div class="search-section-label">Paths that meet you here</div>';
+  cats.slice(0,5).forEach(c => {
+    const d = KB[c];
+    html += `
+      <div class="search-result" onclick="commitToCategory('${c}')">
+        <div class="ico">${d.glyph}</div>
+        <div class="meta">
+          <h4>${d.title}</h4>
+          <p>${d.italic}</p>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    `;
+  });
+  searchResults.innerHTML = html;
+  searchResults.classList.add('open');
+}
+
+searchInput.addEventListener('input', e => renderResults(e.target.value));
+searchInput.addEventListener('focus', e => { if(e.target.value) renderResults(e.target.value); });
+document.addEventListener('click', e => {
+  if(!e.target.closest('.hero-search-wrap')) searchResults.classList.remove('open');
+});
+searchInput.addEventListener('keydown', e => {
+  if(e.key === 'Enter') commitSearch();
+});
+
+function commitSearch(){
+  const q = searchInput.value.trim();
+  if(!q) return;
+  const cats = searchKeys(q);
+  if(cats.length){
+    commitToCategory(cats[0]);
+  }
+}
+
+function commitToCategory(key){
+  searchResults.classList.remove('open');
+  searchInput.value = '';
+  openExperience(key);
+}
+
+/* ============================================================
+   EXPERIENCE MODAL
+   ============================================================ */
+const experience = document.getElementById('experience');
+const expContent = document.getElementById('experienceContent');
+
+function openExperience(key){
+  const d = KB[key];
+  if(!d) return;
+  document.body.classList.add('locked');
+  expContent.innerHTML = renderExperience(d, key);
+  experience.classList.add('open');
+  experience.scrollTop = 0;
+  // animate reveal observers on new content
+  setTimeout(initRevealObserver, 100);
+}
+function closeExperience(){
+  experience.classList.remove('open');
+  document.body.classList.remove('locked');
+}
+
+function renderExperience(d, key){
+  const quotesHtml = d.quotes.map((q, i) => {
+    const featured = q.featured ? ' featured' : '';
+    const sizeCls = 'qc-' + ((i % 12) + 1);
+    return `
+      <div class="quote-card${featured} ${sizeCls} reveal">
+        <div class="text">${q.text}</div>
+        <div class="tag">${q.tag}</div>
+      </div>
+    `;
+  }).join('');
+
+  const modernHtml = d.modern.map(m => `
+    <div class="modern-cell reveal">
+      <div class="ico">${m.ico}</div>
+      <h4>${m.h}</h4>
+      <p>${m.p}</p>
+    </div>
+  `).join('');
+
+  const booksHtml = d.books.map(b => `
+    <div class="book bc-${b.theme} reveal">
+      <div class="book-cover">
+        <div class="book-decor">${d.glyph}</div>
+        <div>
+          <div class="book-title">${b.title}</div>
+          <div class="book-author">— ${b.author}</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <div class="book-summary">${b.summary}</div>
+        <div class="book-relevance">${b.relevance}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const videosHtml = d.videos.map(v => `
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/${v.id}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <h4>${v.title}</h4>
+        <p>${v.note}</p>
+      </div>
+    </div>
+  `).join('');
+
+  const reflectHtml = d.reflections.map((r, i) => `
+    <div class="reflect-card reveal">
+      <div class="reflect-num">Prompt ${String(i+1).padStart(2,'0')}</div>
+      <div class="reflect-prompt">${r}</div>
+    </div>
+  `).join('');
+
+  const relatedHtml = d.related.map((r, i) => {
+    const linked = KB[r];
+    if(!linked) return '';
+    return `
+      ${i > 0 ? '<span class="arrow">→</span>' : ''}
+      <span class="step" onclick="openExperience('${r}')">${linked.title}</span>
+    `;
+  }).join('');
+
+  const essenceHtml = d.essence.map((p, i) => {
+    if(i === 0) return `<p><span class="drop">${p.charAt(0)}</span>${p.slice(1)}</p>`;
+    return `<p>${p}</p>`;
+  }).join('');
+
+  return `
+    <section class="exp-hero">
+      <div class="exp-hero-bg"></div>
+      <div class="exp-hero-content">
+        <div class="exp-breadcrumb"><span class="line"></span> ${d.eyebrow}</div>
+        <h1 class="exp-title">${d.title}<em>— ${d.italic}</em></h1>
+        <div class="exp-hero-quote">${d.heroQuote}</div>
+        <div class="exp-meta">
+          <div>Reflections<span>${d.reflections.length} prompts</span></div>
+          <div>Quotes<span>${d.quotes.length} luminous</span></div>
+          <div>Books<span>${d.books.length} curated</span></div>
+        </div>
+      </div>
+      <div class="exp-hero-visual">
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3"></div>
+      </div>
+    </section>
+
+    <section class="exp-essence">
+      <div class="essence-label">The Essence<small>What Osho is pointing toward</small></div>
+      <div class="essence-body reveal">${essenceHtml}</div>
+    </section>
+
+    <section class="exp-modern">
+      <div class="modern-inner">
+        <div class="modern-header">
+          <div class="modern-title reveal">In the noise of <em>modern life</em></div>
+          <div class="modern-intro reveal">
+            Where this teaching meets the actual texture of contemporary living —
+            the screens, the relationships, the quiet anxieties of being human now.
+          </div>
+        </div>
+        <div class="modern-grid">${modernHtml}</div>
+      </div>
+    </section>
+
+    <section class="exp-quotes">
+      <div class="quotes-head">
+        <div>
+          <div class="section-eyebrow reveal"><span class="line"></span> Reflections in His Words</div>
+          <h2 class="section-title reveal">Twelve luminous <em>fragments.</em></h2>
+        </div>
+        <p class="section-lede reveal">
+          Read them slowly. Each is a small invitation. Let one settle into you
+          and carry it through the day.
+        </p>
+      </div>
+      <div class="quotes-grid">${quotesHtml}</div>
+    </section>
+
+    <section class="exp-books">
+      <div class="books-inner">
+        <div class="books-head">
+          <div class="section-eyebrow reveal"><span class="line"></span> Reading Pathway</div>
+          <h2 class="section-title reveal">The companion <em>library.</em></h2>
+          <p class="section-lede reveal">
+            A curated shelf of books — old and new editions of Osho's discourses —
+            chosen specifically for ${d.title.toLowerCase()}.
+          </p>
+        </div>
+        <div class="books-shelf">${booksHtml}</div>
+      </div>
+    </section>
+
+    <section class="exp-videos">
+      <div class="section-eyebrow reveal"><span class="line"></span> Discourses</div>
+      <h2 class="section-title reveal">Listen to <em>the voice itself.</em></h2>
+      <p class="section-lede reveal" style="margin-bottom:20px;">
+        Selected video discourses. Find a quiet half hour. Let Osho speak
+        directly, without the mediation of the page.
+      </p>
+      <div class="videos-grid">${videosHtml}</div>
+    </section>
+
+    <section class="exp-reflect">
+      <div class="reflect-inner">
+        <div class="reflect-head">
+          <div class="section-eyebrow"><span class="line"></span> Practice</div>
+          <h2 class="section-title">Reflective <em>prompts.</em></h2>
+          <p class="section-lede">
+            Reading is the beginning. Practice is the deepening. Choose one prompt
+            and live with it for a day, a week, or as long as it has something to teach.
+          </p>
+        </div>
+        <div class="reflect-grid">${reflectHtml}</div>
+      </div>
+    </section>
+
+    <section class="exp-related">
+      <div class="related-head">
+        <div class="section-eyebrow reveal"><span class="line"></span> The Journey Continues</div>
+        <h2 class="section-title reveal">A path of <em>connections.</em></h2>
+        <p class="section-lede reveal">
+          Every teaching opens into another. Follow the threads and discover
+          how love leads to freedom, freedom to aloneness, aloneness to awareness.
+        </p>
+      </div>
+      <div class="related-flow reveal">
+        <span class="step" onclick="closeExperience()">${d.title}</span>
+        ${relatedHtml}
+      </div>
+    </section>
+
+    <section class="exp-contemplation">
+      <div class="contemplation-card reveal">
+        <div class="contemplation-label">A Seed to Carry</div>
+        <div class="contemplation-text">${d.reflections[0]}</div>
+        <button class="contemplation-btn" onclick="closeExperience()">Return to the Paths</button>
+      </div>
+    </section>
+  `;
+}
+
+/* ESC closes modal */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && experience.classList.contains('open')) closeExperience();
+});
+
+/* ============================================================
+   DAILY CONTEMPLATION
+   ============================================================ */
+function setDailyContemplation(idx){
+  const el = document.getElementById('dailyCenter');
+  if(!el) return;
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = CONTEMPLATIONS[idx % CONTEMPLATIONS.length];
+    el.style.transition = 'opacity 1s ease';
+    el.style.opacity = 1;
+  }, 600);
+}
+let dailyIdx = Math.floor(Math.random() * CONTEMPLATIONS.length);
+function newContemplation(){ dailyIdx++; setDailyContemplation(dailyIdx); }
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+let revealObserver;
+function initRevealObserver(){
+  const items = document.querySelectorAll('.reveal:not(.in)');
+  if(revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  items.forEach(el => revealObserver.observe(el));
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  spawnDust();
+  buildPaths();
+  setDailyContemplation(dailyIdx);
+  initRevealObserver();
+});
+</script>
+</body>
+</html>
